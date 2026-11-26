@@ -13,3 +13,6 @@ Cache/
 Workspaces/
 PluginsUserPreferences/
 *.lock
+
+# MCP tool scratch
+.virtual-scene*.json

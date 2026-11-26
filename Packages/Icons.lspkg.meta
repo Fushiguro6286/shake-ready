@@ -1,0 +1,17 @@
+- !<AssetImportMetadata/98f42d1b-6e75-4939-b839-1effed963f18>
+  ImportedAssetIds:
+    996c6f4e-b2ad-4117-9e3e-3db82e6e97f5: !<reference> 045d0d62-54a5-4d14-931c-0d3ad0b3756f
+    923415f5-4245-4675-ade1-6d69d6d23e71: !<reference> f4255fb0-c794-44ee-b18b-22f98596e797
+  ImporterName: NativePackageImporter
+  PrimaryAsset: !<reference> 8d5a1f87-c2db-4e8c-931f-3bbdffc2f1dd
+  PackageType: PackedNativePackageRoot
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
