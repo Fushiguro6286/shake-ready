@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/82c53ddc-2b77-4b37-9553-66811b9828ab>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 7a037d33-43a5-4f63-a726-0774550d635e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 7a037d33-43a5-4f63-a726-0774550d635e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 9dfb9b4e-615d-48f1-8cc0-1769b52fd977
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/9dfb9b4e-615d-48f1-8cc0-1769b52fd977>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 53c7c6a3-0618-4e42-90d1-6dbc79ff561d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    room: false
+    table: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      room: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      table: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject camera
+    - '// @input SceneObject room {"hint":"Room root; its origin is the virtual floor"}'
+    - // @input SceneObject table

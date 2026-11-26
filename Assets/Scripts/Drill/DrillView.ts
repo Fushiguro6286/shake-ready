@@ -1,0 +1,99 @@
+import {Card} from "./Card"
+import {CONFIG} from "./Config"
+import {DrillController} from "./DrillController"
+import {DrillState, FailReason} from "./DrillStateMachine"
+
+const FAIL_TEXT: Record<FailReason, string> = {
+  no_drop: "Drop first\nDrop before the quake drops you.",
+  no_cover: "Get under sturdy cover. If there's none, cover your head and neck with your arms.",
+  let_go: "Hold on until the shaking stops.",
+}
+
+/** Reacts to drill state: one cue at a time (DROP, then table glow, then hold ring). Decides nothing. */
+@component
+export class DrillView extends BaseScriptComponent {
+  @input controller: DrillController
+  @input camera: SceneObject
+  @input startCard: Card
+  @input scoreCard: Card
+  @input failCard: Card
+  @input dropCue: SceneObject
+  @input tableGlow: SceneObject
+  @input holdRing: SceneObject
+  @input holdMeter: SceneObject
+  @input holdMeterFill: SceneObject
+
+  onAwake(): void {
+    this.createEvent("OnStartEvent").bind(() => this.onStart())
+    this.createEvent("UpdateEvent").bind(() => this.onUpdate())
+  }
+
+  private onStart(): void {
+    const sm = this.controller.sm
+    sm.onChange((s) => this.render(s))
+    this.startCard.setText(
+      "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nPractice only. This does not detect earthquakes.",
+    )
+    this.startCard.onButton(() => this.controller.startDrill())
+    this.failCard.onButton(() => this.controller.reset())
+    this.scoreCard.onButton(() => this.controller.reset())
+    this.render(sm.state)
+  }
+
+  private render(s: DrillState): void {
+    const sm = this.controller.sm
+    const head = this.camera.getTransform()
+    this.dropCue.enabled = s === "Shaking"
+    if (s === "Shaking") this.snapDropCue()
+    this.tableGlow.enabled = s === "Dropped"
+    const ring = s === "Covered" || s === "Holding"
+    this.holdRing.enabled = ring
+    this.holdMeter.enabled = ring
+
+    if (s === "Idle") this.startCard.show(head)
+    else this.startCard.hide()
+
+    if (s === "Success") {
+      this.scoreCard.setText(
+        "Drill complete\nSeconds to drop: " +
+          sm.dropTime.toFixed(1) +
+          "\nSeconds to cover: " +
+          sm.coverTime.toFixed(1) +
+          "\nHeld on the whole time: " +
+          (sm.heldWholeTime ? "Yes" : "No, you slipped briefly"),
+      )
+      this.scoreCard.show(head)
+    } else this.scoreCard.hide()
+
+    if (s === "Fail" && sm.failReason) {
+      this.failCard.setText(FAIL_TEXT[sm.failReason])
+      this.failCard.show(head)
+    } else this.failCard.hide()
+  }
+
+  private onUpdate(): void {
+    if (this.dropCue.enabled) this.followDropCue(Math.min(1, getDeltaTime() * CONFIG.followSpeed))
+    if (this.holdMeter.enabled) {
+      const p = Math.max(0.001, this.controller.sm.holdProgress)
+      const len = CONFIG.holdMeterLength
+      const t = this.holdMeterFill.getTransform()
+      const s = t.getLocalScale()
+      t.setLocalScale(new vec3(s.x, s.y, len * p))
+      const pos = t.getLocalPosition()
+      t.setLocalPosition(new vec3(pos.x, pos.y, len / 2 - (len * p) / 2))
+    }
+  }
+
+  private snapDropCue(): void {
+    this.followDropCue(1)
+  }
+
+  /** Keep the DROP cue in the centre of view, 1 m away, gently following the head. */
+  private followDropCue(k: number): void {
+    const head = this.camera.getTransform()
+    const target = head.getWorldPosition().add(head.back.uniformScale(CONFIG.dropCueDistance))
+    const t = this.dropCue.getTransform()
+    t.setWorldPosition(vec3.lerp(t.getWorldPosition(), target, k))
+    t.setWorldRotation(quat.slerp(t.getWorldRotation(), head.getWorldRotation(), k))
+  }
+}

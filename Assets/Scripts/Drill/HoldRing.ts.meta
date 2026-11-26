@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/4ff199a3-2bd0-4e93-9777-1b9c2d548827>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a0335bbe-ae9a-4670-a4bd-08e80b7d6b12
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a0335bbe-ae9a-4670-a4bd-08e80b7d6b12
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a45402aa-4422-44a3-8d94-32b9dd456059
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a45402aa-4422-44a3-8d94-32b9dd456059>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 2ad2e943-7694-4772-8a1c-8efd0cee6ca4
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    controller: false
+    radius: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      radius: !<float> 0.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - '// @input float radius {"hint":"Pinch target radius in cm"}'

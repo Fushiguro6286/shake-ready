@@ -1,0 +1,74 @@
+- !<AssetImportMetadata/4d638167-7fa5-4233-a87f-0fd5c2a96394>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 81920eab-9fcc-4c23-8449-6fb113031e50
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 81920eab-9fcc-4c23-8449-6fb113031e50
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c523afa7-f5eb-4451-8f6c-66316801598b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c523afa7-f5eb-4451-8f6c-66316801598b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: a19d80b0-1a45-4944-96c6-cdf38b2c80e6
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    controller: false
+    dropCue: false
+    failCard: false
+    holdMeter: false
+    holdMeterFill: false
+    holdRing: false
+    scoreCard: false
+    startCard: false
+    tableGlow: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      startCard: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      scoreCard: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      failCard: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      dropCue: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      tableGlow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      holdRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      holdMeter: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      holdMeterFill: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - // @input SceneObject camera
+    - // @input AssignableType_2 startCard
+    - // @input AssignableType_3 scoreCard
+    - // @input AssignableType_4 failCard
+    - // @input SceneObject dropCue
+    - // @input SceneObject tableGlow
+    - // @input SceneObject holdRing
+    - // @input SceneObject holdMeter
+    - // @input SceneObject holdMeterFill
