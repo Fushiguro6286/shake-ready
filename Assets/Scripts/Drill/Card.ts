@@ -32,6 +32,7 @@ export class Card extends BaseScriptComponent {
   private listeners: (() => void)[] = []
   private listeners2: (() => void)[] = []
   private buttons: SceneObject[] = []
+  private options = 0
 
   onAwake(): void {
     const backing = createChildSceneObjectWithParentLayer("Backing", this.content)
@@ -58,12 +59,22 @@ export class Card extends BaseScriptComponent {
     const obj = createChildSceneObjectWithParentLayer(name, this.content)
     this.buttons.push(obj)
     obj.getTransform().setLocalPosition(new vec3(x, -this.height / 2 + 4, 0.2))
-    const button = obj.createComponent(Button.getTypeName()) as Button
-    button.setVariant({theme: "System3", shape: "Capsule", style: "Primary"})
-    button.size = new vec3(16, 5, 1)
-    button.initialize()
-    addContentToElement(obj, {text: label})
-    button.onTriggerUp.add(() => listeners.forEach((fn) => fn()))
+    makeButton(obj, label, 16).onTriggerUp.add(() => listeners.forEach((fn) => fn()))
+  }
+
+  /** A wide option button stacked above the main button; its label is re-read after each press. */
+  addOption(name: string, label: () => string, onPress: () => void): void {
+    const y = -this.height / 2 + 10 + this.options++ * 5.5
+    const obj = createChildSceneObjectWithParentLayer(name, this.content)
+    obj.getTransform().setLocalPosition(new vec3(0, y, 0.2))
+    const button = makeButton(obj, "", 30)
+    const text = addContentToElement(obj, {text: label()})
+    button.onTriggerUp.add(() => {
+      onPress()
+      text.text = label()
+    })
+    const r = this.label.layoutRect
+    this.label.layoutRect = Rect.create(r.left, r.right, y + 3, r.top) // text sits above the options
   }
 
   onButton(fn: () => void): void {
@@ -105,17 +116,8 @@ export class Card extends BaseScriptComponent {
     this.drawOnTop(this.content)
   }
 
-  /** Cards are HUD-like: draw over the room so a table leg can never hide them (e.g. under the table). */
   private drawOnTop(obj: SceneObject): void {
-    for (const v of obj.getComponents("Component.RenderMeshVisual") as RenderMeshVisual[]) {
-      if (v.mainMaterial) v.mainPass.depthTest = false
-      v.setRenderOrder(CARD_RENDER_ORDER)
-    }
-    for (const txt of obj.getComponents("Component.Text") as Text[]) {
-      txt.depthTest = false
-      txt.setRenderOrder(CARD_RENDER_ORDER + 1)
-    }
-    for (let i = 0; i < obj.getChildrenCount(); i++) this.drawOnTop(obj.getChild(i))
+    drawOnTop(obj)
   }
 
   hide(): void {
@@ -125,4 +127,27 @@ export class Card extends BaseScriptComponent {
   get isShown(): boolean {
     return this.content.enabled
   }
+}
+
+/** A UIKit capsule button on obj, w cm wide. */
+export function makeButton(obj: SceneObject, label: string, w: number): Button {
+  const button = obj.createComponent(Button.getTypeName()) as Button
+  button.setVariant({theme: "System3", shape: "Capsule", style: "Primary"})
+  button.size = new vec3(w, 5, 1)
+  button.initialize()
+  if (label) addContentToElement(obj, {text: label})
+  return button
+}
+
+/** HUD-like UI draws over the room so a table leg can never hide it (e.g. under the table). */
+export function drawOnTop(obj: SceneObject): void {
+  for (const v of obj.getComponents("Component.RenderMeshVisual") as RenderMeshVisual[]) {
+    if (v.mainMaterial) v.mainPass.depthTest = false
+    v.setRenderOrder(CARD_RENDER_ORDER)
+  }
+  for (const txt of obj.getComponents("Component.Text") as Text[]) {
+    txt.depthTest = false
+    txt.setRenderOrder(CARD_RENDER_ORDER + 1)
+  }
+  for (let i = 0; i < obj.getChildrenCount(); i++) drawOnTop(obj.getChild(i))
 }

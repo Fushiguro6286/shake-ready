@@ -48,16 +48,18 @@ export class QuakeFx extends BaseScriptComponent {
     const sm = this.controller.sm
     const live = SHAKING.indexOf(sm.state) >= 0
     const k = live ? intensity(sm.quakeTime) : 0
+    const low = sm.lowIntensity
     this.edgePulse.enabled = k > 0
-    this.dustRoot.enabled = k > 0
+    this.dustRoot.enabled = k > 0 && !low
     if (k <= 0) return
     const t = sm.quakeTime
 
     // Edge pulse: a slow cosine, never faster than once a second, no hard on/off.
     const wave = 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / CONFIG.edgePulsePeriod)
-    const a = CONFIG.edgePulseMaxAlpha * k * wave
+    const a = CONFIG.edgePulseMaxAlpha * k * wave * (low ? CONFIG.lowPulse : 1)
     this.edgeMaterial.mainPass.baseColor = new vec4(this.edgeColor.x * a, this.edgeColor.y * a, this.edgeColor.z * a, 1)
 
+    if (low) return
     // Dust: each mote loops from the ceiling to the floor on its own seeded lane.
     const visible = Math.round(this.motes.length * k)
     for (let i = 0; i < this.motes.length; i++) {

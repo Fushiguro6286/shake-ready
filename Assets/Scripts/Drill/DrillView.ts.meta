@@ -32,6 +32,8 @@
     armedCard: false
     camera: false
     controller: false
+    coverRing: false
+    coverText: false
     debriefCard: false
     dropCue: false
     failCard: false
@@ -66,6 +68,8 @@
       holdRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       holdMeter: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       holdMeterFill: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      coverRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      coverText: !<reference.Text> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -84,3 +88,5 @@
     - // @input SceneObject holdRing
     - // @input SceneObject holdMeter
     - // @input SceneObject holdMeterFill
+    - "// @input SceneObject coverRing {\"hint\":\"\\\"I can't drop\\\" mode: ring floating in front of you, with its guidance text\"}"
+    - // @input Component.Text coverText

@@ -1,3 +1,4 @@
+import {CONFIG} from "./Config"
 import {DrillController} from "./DrillController"
 import {DrillState} from "./DrillStateMachine"
 import {Fall, FALLS, swayAngle, SWAYS, Vec} from "./QuakeTimeline"
@@ -36,9 +37,12 @@ export class QuakePlayer extends BaseScriptComponent {
 
   apply(t: number): void {
     if (t < this.lastT) this.lastT = 0 // time went back: replay from the start
-    for (const s of SWAYS) this.applySway(s.prop, s.kind, swayAngle(s, t), s.pivotDown || 0)
-    for (const f of FALLS) this.applyFall(f, t)
-    for (const f of FALLS) {
+    const low = this.controller.sm.lowIntensity
+    const falls = low ? FALLS.filter((f) => !f.flavour) : FALLS
+    const sway = low ? CONFIG.lowSway : 1
+    for (const s of SWAYS) this.applySway(s.prop, s.kind, sway * swayAngle(s, t), s.pivotDown || 0)
+    for (const f of falls) this.applyFall(f, t)
+    for (const f of falls) {
       const land = f.start + f.duration
       if (land > this.lastT && land <= t) {
         const p = this.toWorld(f.to)

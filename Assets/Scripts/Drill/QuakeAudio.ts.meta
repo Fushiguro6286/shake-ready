@@ -33,6 +33,8 @@
     failTone: false
     player: false
     rumble: false
+    successChime: false
+    tagPop: false
     thudSources: false
     thudTracks: false
   ScriptTypesHidden:
@@ -52,6 +54,8 @@
       thudTracks: !<reference.AudioTrackAsset[]>
         []
       failTone: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      tagPop: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      successChime: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -62,3 +66,5 @@
     - '// @input Component.AudioComponent[] thudSources {"hint":"A small pool of spatial sources; each landing takes the next one"}'
     - "// @input Asset.AudioTrackAsset[] thudTracks"
     - // @input Component.AudioComponent failTone
+    - // @input Component.AudioComponent tagPop
+    - // @input Component.AudioComponent successChime

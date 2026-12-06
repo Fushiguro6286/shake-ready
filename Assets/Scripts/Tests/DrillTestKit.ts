@@ -62,6 +62,8 @@ export async function armDrill(): Promise<DrillController> {
   ctl.simulatedHead = STANDING
   ctl.reset()
   ctl.sm.demoMode = true
+  ctl.sm.lowIntensity = false
+  ctl.sm.cantDrop = false
   ctl.sm.tagged = TAG_IDS.slice() // the tagging itself is covered by Stage3TagAndFix
   await nextFrame()
   await pinch("StartButton")

@@ -20,8 +20,11 @@ export class QuakeAudio extends BaseScriptComponent {
   thudSources: AudioComponent[]
   @input thudTracks: AudioTrackAsset[]
   @input failTone: AudioComponent
+  @input tagPop: AudioComponent
+  @input successChime: AudioComponent
 
   private nextThud = 0
+  private tagCount = 0
 
   onAwake(): void {
     this.createEvent("OnStartEvent").bind(() => this.onStart())
@@ -56,17 +59,19 @@ export class QuakeAudio extends BaseScriptComponent {
       if (this.rumble.isPlaying()) this.rumble.stop(false)
       for (const a of this.thudSources) if (a.isPlaying()) a.stop(false)
     }
-    if (s === "Fail") {
-      this.failTone.volume = capped(CONFIG.failToneVolume)
-      this.failTone.play(1)
-    }
+    if (s === "Fail") play(this.failTone, CONFIG.failToneVolume)
+    if (s === "Success") play(this.successChime, CONFIG.chimeVolume)
+    const tags = this.controller.sm.tagged.length
+    if (tags > this.tagCount) play(this.tagPop, CONFIG.popVolume)
+    this.tagCount = tags
   }
 
   private onUpdate(): void {
     const sm = this.controller.sm
     if (SHAKING.indexOf(sm.state) >= 0 && this.rumble.isPlaying()) {
       // The rumble builds and fades with the quake; never fully silent while shaking.
-      this.rumble.volume = capped(CONFIG.rumbleVolume * Math.max(0.15, intensity(sm.quakeTime)))
+      const low = sm.lowIntensity ? CONFIG.lowRumble : 1
+      this.rumble.volume = capped(CONFIG.rumbleVolume * low * Math.max(0.15, intensity(sm.quakeTime)))
     }
   }
 
@@ -79,4 +84,9 @@ export class QuakeAudio extends BaseScriptComponent {
     src.play(1)
     this.nextThud++
   }
+}
+
+function play(a: AudioComponent, volume: number): void {
+  a.volume = capped(volume)
+  a.play(1)
 }

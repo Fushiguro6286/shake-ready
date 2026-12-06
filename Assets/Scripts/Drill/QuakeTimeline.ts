@@ -15,7 +15,8 @@ export type Sway = {
 }
 
 /** A soft prop that leaves its rest pose at `start` and lands at `to` after `duration` (one thud). */
-export type Fall = {prop: string; start: number; duration: number; to: Vec; endRot: Vec}
+/** flavour: decorative only; left out in low-intensity mode. */
+export type Fall = {prop: string; start: number; duration: number; to: Vec; endRot: Vec; flavour?: boolean}
 
 export type Impact = {prop: string; time: number; x: number; y: number; z: number; zone: Zone}
 
@@ -28,15 +29,15 @@ export const SWAYS: Sway[] = [
 // Scripted so the doorway, the exit path and the start spot each take a hit, and four things
 // thud onto the tabletop while you are under it. Ordered by start time.
 export const FALLS: Fall[] = [
-  {prop: "SofaCushion1", start: 2.5, duration: 0.6, to: [-150, 0, 120], endRot: [0, 25, 0]},
-  {prop: "ShelfBook4", start: 3.0, duration: 0.6, to: [-115, 2, 25], endRot: [90, 40, 0]},
+  {prop: "SofaCushion1", start: 2.5, duration: 0.6, to: [-150, 0, 120], endRot: [0, 25, 0], flavour: true},
+  {prop: "ShelfBook4", start: 3.0, duration: 0.6, to: [-115, 2, 25], endRot: [90, 40, 0], flavour: true},
   {prop: "DoorBook1", start: 5.6, duration: 0.7, to: [150, 2, 232], endRot: [90, -20, 0]}, // doorway
-  {prop: "SofaCushion2", start: 6.0, duration: 0.6, to: [-185, 0, 110], endRot: [0, -30, 0]},
+  {prop: "SofaCushion2", start: 6.0, duration: 0.6, to: [-185, 0, 110], endRot: [0, -30, 0], flavour: true},
   {prop: "Lampshade", start: 7.2, duration: 0.45, to: [8, 75, -108], endRot: [0, 0, 12]}, // tabletop
   {prop: "ShelfBook1", start: 7.6, duration: 0.9, to: [5, 2, 8], endRot: [90, 70, 0]}, // start spot
   {prop: "ShelfBook2", start: 9.4, duration: 0.8, to: [-38, 77, -92], endRot: [90, 15, 0]}, // tabletop
   {prop: "DoorBook2", start: 10.2, duration: 0.8, to: [85, 2, 130], endRot: [90, 110, 0]}, // exit path
-  {prop: "ShelfBook3", start: 12.0, duration: 0.8, to: [30, 77, -112], endRot: [90, -35, 0]}, // tabletop
+  {prop: "ShelfBook3", start: 12.0, duration: 0.8, to: [30, 77, -112], endRot: [90, -35, 0], flavour: true}, // tabletop
   {prop: "ShelfCushion", start: 14.0, duration: 0.8, to: [-20, 75, -80], endRot: [0, 20, 0]}, // tabletop
 ]
 

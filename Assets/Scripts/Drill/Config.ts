@@ -14,7 +14,7 @@ export const CONFIG = {
   armedDelayMin: 30, // seconds; the drill starts at a random moment in this window
   armedDelayMax: 90,
   demoArmedDelay: 5, // demo mode: fixed delay so recordings are repeatable
-  demoModeDefault: true, // shortcut: on until the Stage 5 start-card toggle exists
+  demoModeDefault: true, // on by default because the contest is judged from a recording; the start card toggles it
 
   // Trigger zones, room space (x right, z toward the back wall; the start spot is 0,0)
   startSpotRadius: 35, // impacts inside this landed "where you started"
@@ -45,6 +45,22 @@ export const CONFIG = {
   edgePulsePeriod: 1.25, // seconds; never faster than once per second
   edgePulseMaxAlpha: 0.35,
   dustCount: 40,
+  popVolume: 0.5, // tagging pop
+  chimeVolume: 0.6, // success chime
+
+  // Low-intensity mode (for anyone who has lived through a real quake): no dust, fewer and gentler props
+  lowRumble: 0.5, // rumble volume multiplier
+  lowSway: 0.5, // sway amplitude multiplier: smaller, slower-moving swings
+  lowPulse: 0.5, // edge pulse brightness multiplier
+
+  // Stop button: lower left of the view, gently following the gaze
+  stopDistance: 60,
+  stopLeft: 12,
+  stopBelow: 10,
+
+  // "I can't drop" mode: the cover ring floats in front of you instead of on the table leg
+  coverRingDistance: 45,
+  coverRingBelowEye: 12,
 
   // Ghost replay (visual only)
   ghostHitRadius: 40, // a landing this close (floor distance) to a ghost counts as hitting it

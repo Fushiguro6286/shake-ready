@@ -11,6 +11,12 @@ const FAIL_TEXT: Record<FailReason, string> = {
   moved_to_exit: "Moving during shaking is how most people get hurt.",
 }
 
+// "I can't drop" guidance, adapted from the CDC wording in the spec; approved by the user 2026-12-06.
+const COVER_TEXT =
+  "Cover head and neck\nWheelchair: lock your wheels and protect your head and neck.\nBed or chair: cover up with blankets and pillows.\nPinch and hold the ring until the shaking stops."
+
+const onOff = (b: boolean) => (b ? "On" : "Off")
+
 /** Reacts to drill state: one cue at a time (DROP, then table glow, then hold ring). Decides nothing. */
 @component
 export class DrillView extends BaseScriptComponent {
@@ -28,6 +34,10 @@ export class DrillView extends BaseScriptComponent {
   @input holdRing: SceneObject
   @input holdMeter: SceneObject
   @input holdMeterFill: SceneObject
+  @input
+  @hint("\"I can't drop\" mode: ring floating in front of you, with its guidance text")
+  coverRing: SceneObject
+  @input coverText: Text
 
   private last: DrillState | null = null
 
@@ -40,8 +50,18 @@ export class DrillView extends BaseScriptComponent {
     const sm = this.controller.sm
     sm.onChange((s) => this.render(s))
     this.startCard.setText(
-      "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nPractice only. This does not detect earthquakes.",
+      "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nContent note: rumbling sounds and soft objects falling.\nPractice only. This does not detect earthquakes.",
     )
+    this.startCard.addOption("CantDropToggle", () => "I can't drop (wheelchair, walker, bed): " + onOff(sm.cantDrop), () => {
+      sm.cantDrop = !sm.cantDrop
+    })
+    this.startCard.addOption("LowIntensityToggle", () => "Low intensity: " + onOff(sm.lowIntensity), () => {
+      sm.lowIntensity = !sm.lowIntensity
+    })
+    this.startCard.addOption("DemoToggle", () => "Demo mode (starts in 5 s): " + onOff(sm.demoMode), () => {
+      sm.demoMode = !sm.demoMode
+    })
+    this.coverText.text = COVER_TEXT
     this.debriefCard.setText(
       "Fix your room\nThe labels show what to fix before a real quake.\nPinch Show me why to see what would have hit you elsewhere.",
     )
@@ -64,8 +84,11 @@ export class DrillView extends BaseScriptComponent {
     if (s === "Shaking") this.snapDropCue()
     this.tableGlow.enabled = s === "Dropped"
     const ring = s === "Covered" || s === "Holding"
-    this.holdRing.enabled = ring
-    this.holdMeter.enabled = ring
+    this.holdRing.enabled = ring && !sm.cantDrop
+    this.holdMeter.enabled = ring && !sm.cantDrop
+    const cover = ring && sm.cantDrop
+    if (cover && !this.coverRing.enabled) this.placeCoverRing(head)
+    this.coverRing.enabled = cover
 
     if (s === "Idle") this.startCard.show(head)
     else this.startCard.hide()
@@ -105,10 +128,10 @@ export class DrillView extends BaseScriptComponent {
 
     if (s === "Success") {
       this.scoreCard.setText(
-        "Drill complete\nSeconds to drop: " +
-          sm.dropTime.toFixed(1) +
-          "\nSeconds to cover: " +
-          sm.coverTime.toFixed(1) +
+        "Drill complete\n" +
+          (sm.cantDrop
+            ? "Seconds to cover head and neck: " + sm.coverTime.toFixed(1)
+            : "Seconds to drop: " + sm.dropTime.toFixed(1) + "\nSeconds to cover: " + sm.coverTime.toFixed(1)) +
           "\nHeld on the whole time: " +
           (sm.heldWholeTime ? "Yes" : "No, you slipped briefly") +
           "\nHits avoided: " +
@@ -135,6 +158,19 @@ export class DrillView extends BaseScriptComponent {
       const pos = t.getLocalPosition()
       t.setLocalPosition(new vec3(pos.x, pos.y, len / 2 - (len * p) / 2))
     }
+  }
+
+  /** In front of you and a little low, facing you: within easy reach without moving. */
+  private placeCoverRing(head: Transform): void {
+    const fwd = head.back
+    const flat = new vec3(fwd.x, 0, fwd.z).normalize()
+    const pos = head
+      .getWorldPosition()
+      .add(flat.uniformScale(CONFIG.coverRingDistance))
+      .add(new vec3(0, -CONFIG.coverRingBelowEye, 0))
+    const t = this.coverRing.getTransform()
+    t.setWorldPosition(pos)
+    t.setWorldRotation(quat.lookAt(flat.uniformScale(-1), vec3.up()))
   }
 
   private snapDropCue(): void {

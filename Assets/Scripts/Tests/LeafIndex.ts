@@ -15,6 +15,8 @@ import {ScoreHitsAvoided} from "./ScoreHitsAvoided"
 import {Stage3TagAndFix} from "./Stage3TagAndFix"
 import {Crit5LabelsAndReplay} from "./Crit5LabelsAndReplay"
 import {ExtraFailShowMeWhy} from "./ExtraFailShowMeWhy"
+import {ExtraStopFromEveryState} from "./ExtraStopFromEveryState"
+import {Stage5Options} from "./Stage5Options"
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -35,5 +37,7 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "stage3-tag-and-fix", typename: Stage3TagAndFix.getTypeName()},
     {id: "crit5-labels-and-replay", typename: Crit5LabelsAndReplay.getTypeName()},
     {id: "extra-fail-show-me-why", typename: ExtraFailShowMeWhy.getTypeName()},
+    {id: "extra-stop-from-every-state", typename: ExtraStopFromEveryState.getTypeName()},
+    {id: "stage5-options", typename: Stage5Options.getTypeName()},
   ]
 }

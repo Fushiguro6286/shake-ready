@@ -26,6 +26,10 @@ export class DrillStateMachine {
   hitsAvoided = 0
   /** Demo mode: fixed short armed delay for recording. */
   demoMode = CONFIG.demoModeDefault
+  /** Low-intensity mode: gentler visuals and sound only; the logic is unchanged. */
+  lowIntensity = false
+  /** "I can't drop" mode: no drop or crawl; cover your head and neck and hold the ring in front of you. */
+  cantDrop = false
   /** Seconds until the quake starts, chosen when the drill is armed. */
   armedDelay = 0
   armedTime = 0
@@ -98,7 +102,7 @@ export class DrillStateMachine {
     this.go("Replay")
   }
 
-  /** Back to Idle from any state (used by Try again; Stop will use it too). */
+  /** Back to Idle from any state (Stop, Try again, Done). */
   reset(): void {
     this.clear()
     this.go("Idle")
@@ -107,6 +111,7 @@ export class DrillStateMachine {
   pinchStart(target: string): void {
     if (target !== "ring") return
     if (this.state === "Covered") {
+      if (this.cantDrop) this.coverTime = this.quakeTime // covering your head is the cover step
       this.holdStartTime = this.quakeTime
       this.go("Holding")
     } else if (this.state === "Holding") {
@@ -123,7 +128,7 @@ export class DrillStateMachine {
   update(dt: number, head: Head): void {
     if (this.state === "Armed") {
       this.armedTime += dt
-      if (this.armedTime >= this.armedDelay) this.go("Shaking")
+      if (this.armedTime >= this.armedDelay) this.go(this.cantDrop ? "Covered" : "Shaking")
       return
     }
     if (this.state === "Replay") {
