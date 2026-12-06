@@ -39,6 +39,7 @@
     holdMeterFill: false
     holdRing: false
     prepareCard: false
+    replayCard: false
     scoreCard: false
     startCard: false
     tableGlow: false
@@ -59,6 +60,7 @@
       scoreCard: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
       failCard: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
       debriefCard: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      replayCard: !<MappingBased.AssignableType_8> 00000000-0000-0000-0000-000000000000
       dropCue: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       tableGlow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       holdRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
@@ -76,6 +78,7 @@
     - // @input AssignableType_5 scoreCard
     - // @input AssignableType_6 failCard
     - // @input AssignableType_7 debriefCard
+    - // @input AssignableType_8 replayCard
     - // @input SceneObject dropCue
     - // @input SceneObject tableGlow
     - // @input SceneObject holdRing

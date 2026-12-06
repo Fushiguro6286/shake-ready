@@ -59,6 +59,16 @@ export class DrillController extends BaseScriptComponent {
     this.sm.debrief()
   }
 
+  replay(): void {
+    this.sm.replay()
+  }
+
+  /** Practise again: back to Prepare (tags are kept, so Arm is ready). */
+  again(): void {
+    this.sm.reset()
+    this.sm.start()
+  }
+
   /** Table centre in room space (for zone checks and the timeline). */
   get tableXZ(): {x: number; z: number} {
     const p = this.table.getTransform().getWorldPosition().sub(this.room.getTransform().getWorldPosition())

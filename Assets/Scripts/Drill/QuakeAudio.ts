@@ -4,7 +4,7 @@ import {DrillState} from "./DrillStateMachine"
 import {QuakePlayer} from "./QuakePlayer"
 import {intensity} from "./QuakeTimeline"
 
-const SHAKING: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding"]
+const SHAKING: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding", "Replay"]
 const capped = (v: number) => v * CONFIG.volumeCap
 
 /** Rumble from below, a thud at each landing point, a gentle tone on failing. Reacts only. */
@@ -45,10 +45,13 @@ export class QuakeAudio extends BaseScriptComponent {
   }
 
   private onState(s: DrillState): void {
-    if (s === "Shaking") {
-      this.rumble.volume = 0
-      if (!this.rumble.isPlaying()) this.rumble.play(-1)
-    } else if (SHAKING.indexOf(s) < 0) {
+    const live = SHAKING.indexOf(s) >= 0 && !(s === "Replay" && this.controller.sm.replayDone)
+    if (live) {
+      if (!this.rumble.isPlaying()) {
+        this.rumble.volume = 0
+        this.rumble.play(-1)
+      }
+    } else {
       // Any end of the quake (fail, success, Stop/Try again) silences it.
       if (this.rumble.isPlaying()) this.rumble.stop(false)
       for (const a of this.thudSources) if (a.isPlaying()) a.stop(false)

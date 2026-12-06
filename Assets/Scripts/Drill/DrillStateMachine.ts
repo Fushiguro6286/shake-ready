@@ -3,7 +3,7 @@ import {dangerImpacts} from "./QuakeTimeline"
 import {inDoorway, onExitPath} from "./Zones"
 
 // Pure drill logic: no scene access. Visuals, audio and UI only react to onChange.
-export type DrillState = "Idle" | "Prepare" | "Armed" | "Shaking" | "Dropped" | "Covered" | "Holding" | "Success" | "Fail" | "Debrief"
+export type DrillState = "Idle" | "Prepare" | "Armed" | "Shaking" | "Dropped" | "Covered" | "Holding" | "Success" | "Fail" | "Debrief" | "Replay"
 export type FailReason = "no_drop" | "no_cover" | "let_go" | "doorway" | "moved_to_exit"
 /** Head position in room space: x/z on the floor plane, y = height above the floor (cm). */
 export type Head = {x: number; y: number; z: number}
@@ -31,6 +31,8 @@ export class DrillStateMachine {
   armedTime = 0
   /** Tagged room objects. Kept across drills (same room), so Try again does not re-ask. */
   tagged: TagId[] = []
+  /** Ghost replay: true once the replayed quake has played to the end. */
+  replayDone = false
   private releaseTime = -1 // seconds since the ring was released; -1 = still held
   private listeners: ((state: DrillState) => void)[] = []
 
@@ -89,6 +91,13 @@ export class DrillStateMachine {
     if (this.state === "Success") this.go("Debrief")
   }
 
+  /** "Show me why": the identical quake again, with no grading. */
+  replay(): void {
+    if (this.state !== "Fail" && this.state !== "Debrief") return
+    this.clear()
+    this.go("Replay")
+  }
+
   /** Back to Idle from any state (used by Try again; Stop will use it too). */
   reset(): void {
     this.clear()
@@ -115,6 +124,15 @@ export class DrillStateMachine {
     if (this.state === "Armed") {
       this.armedTime += dt
       if (this.armedTime >= this.armedDelay) this.go("Shaking")
+      return
+    }
+    if (this.state === "Replay") {
+      if (this.replayDone) return
+      this.quakeTime = Math.min(CONFIG.quakeDuration, this.quakeTime + dt) // the head is ignored: no grading
+      if (this.quakeTime >= CONFIG.quakeDuration) {
+        this.replayDone = true
+        this.go("Replay") // re-notify so views show the wrap-up card
+      }
       return
     }
     if (!this.isActive) return
@@ -165,6 +183,7 @@ export class DrillStateMachine {
     this.armedDelay = 0
     this.armedTime = 0
     this.releaseTime = -1
+    this.replayDone = false
   }
 
   private fail(reason: FailReason): void {

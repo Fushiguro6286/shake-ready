@@ -24,9 +24,14 @@ export class Card extends BaseScriptComponent {
   @input
   @hint("Scene name of the button object (LEAF finds it by this name)")
   buttonName: string
+  @input
+  @hint("Optional second button, shown to the right of the first")
+  button2Label: string
+  @input button2Name: string
 
   private listeners: (() => void)[] = []
-  private buttonObj: SceneObject | null = null
+  private listeners2: (() => void)[] = []
+  private buttons: SceneObject[] = []
 
   onAwake(): void {
     const backing = createChildSceneObjectWithParentLayer("Backing", this.content)
@@ -44,21 +49,29 @@ export class Card extends BaseScriptComponent {
     this.label.layoutRect = Rect.create(-this.width / 2 + 2, this.width / 2 - 2, textBottom, textTop)
     this.label.getSceneObject().getTransform().setLocalPosition(new vec3(0, 0, 0.1))
 
-    if (this.buttonLabel) {
-      const obj = createChildSceneObjectWithParentLayer(this.buttonName || "CardButton", this.content)
-      this.buttonObj = obj
-      obj.getTransform().setLocalPosition(new vec3(0, -this.height / 2 + 4, 0.2))
-      const button = obj.createComponent(Button.getTypeName()) as Button
-      button.setVariant({theme: "System3", shape: "Capsule", style: "Primary"})
-      button.size = new vec3(16, 5, 1)
-      button.initialize()
-      addContentToElement(obj, {text: this.buttonLabel})
-      button.onTriggerUp.add(() => this.listeners.forEach((fn) => fn()))
-    }
+    const two = !!this.button2Label
+    if (this.buttonLabel) this.addButton(this.buttonName || "CardButton", this.buttonLabel, two ? -9 : 0, this.listeners)
+    if (two) this.addButton(this.button2Name || "CardButton2", this.button2Label, 9, this.listeners2)
+  }
+
+  private addButton(name: string, label: string, x: number, listeners: (() => void)[]): void {
+    const obj = createChildSceneObjectWithParentLayer(name, this.content)
+    this.buttons.push(obj)
+    obj.getTransform().setLocalPosition(new vec3(x, -this.height / 2 + 4, 0.2))
+    const button = obj.createComponent(Button.getTypeName()) as Button
+    button.setVariant({theme: "System3", shape: "Capsule", style: "Primary"})
+    button.size = new vec3(16, 5, 1)
+    button.initialize()
+    addContentToElement(obj, {text: label})
+    button.onTriggerUp.add(() => listeners.forEach((fn) => fn()))
   }
 
   onButton(fn: () => void): void {
     this.listeners.push(fn)
+  }
+
+  onButton2(fn: () => void): void {
+    this.listeners2.push(fn)
   }
 
   setText(text: string): void {
@@ -66,7 +79,7 @@ export class Card extends BaseScriptComponent {
   }
 
   setButtonVisible(visible: boolean): void {
-    if (this.buttonObj) this.buttonObj.enabled = visible
+    for (const b of this.buttons) b.enabled = visible
   }
 
   /** Show where the card already is (e.g. a label on a room object), turned to face the viewer. */

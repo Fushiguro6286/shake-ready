@@ -1,0 +1,57 @@
+- !<AssetImportMetadata/f47bb738-f550-4567-a8c9-234b74f1c460>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0197cab2-c977-494c-92b4-a8ef1325e97b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0197cab2-c977-494c-92b4-a8ef1325e97b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 97f7bd8f-eba2-4d86-bc50-ae7ddd5e7312
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/97f7bd8f-eba2-4d86-bc50-ae7ddd5e7312>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 88d5a80e-5998-4bfa-bd7e-0f076cea1b25
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    controller: false
+    ghosts: false
+    material: false
+    player: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      player: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      ghosts: !<reference.SceneObject[]>
+        []
+      material: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - // @input AssignableType_2 player
+    - '// @input SceneObject[] ghosts {"hint":"Ghost roots, standing on the floor where you might wrongly be"}'
+    - '// @input Asset.Material material {"hint":"Additive, no depth write; cloned per ghost"}'

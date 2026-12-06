@@ -29,6 +29,8 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    button2Label: false
+    button2Name: false
     buttonLabel: false
     buttonName: false
     content: false
@@ -50,6 +52,8 @@
       height: !<float> 0.000000
       buttonLabel: ""
       buttonName: ""
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     -
       {}
@@ -60,3 +64,5 @@
     - // @input float height
     - '// @input string buttonLabel {"hint":"Leave empty for no button"}'
     - '// @input string buttonName {"hint":"Scene name of the button object (LEAF finds it by this name)"}'
+    - '// @input string button2Label {"hint":"Optional second button, shown to the right of the first"}'
+    - // @input string button2Name

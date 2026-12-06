@@ -45,4 +45,10 @@ export const CONFIG = {
   edgePulsePeriod: 1.25, // seconds; never faster than once per second
   edgePulseMaxAlpha: 0.35,
   dustCount: 40,
+
+  // Ghost replay (visual only)
+  ghostHitRadius: 40, // a landing this close (floor distance) to a ghost counts as hitting it
+  ghostFlashTime: 0.8, // seconds for one soft red flash to fade; a single fade, never a strobe
+  ghostColor: [0.35, 0.45, 0.55], // additive, so this reads as a faint light-blue figure
+  ghostFlashColor: [0.9, 0.15, 0.1],
 }

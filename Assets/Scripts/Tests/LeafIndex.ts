@@ -13,6 +13,8 @@ import {ExtraLetGoMidQuake} from "./ExtraLetGoMidQuake"
 import {TimelineImpactZones} from "./TimelineImpactZones"
 import {ScoreHitsAvoided} from "./ScoreHitsAvoided"
 import {Stage3TagAndFix} from "./Stage3TagAndFix"
+import {Crit5LabelsAndReplay} from "./Crit5LabelsAndReplay"
+import {ExtraFailShowMeWhy} from "./ExtraFailShowMeWhy"
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -31,5 +33,7 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "timeline-impact-zones", typename: TimelineImpactZones.getTypeName()},
     {id: "score-hits-avoided", typename: ScoreHitsAvoided.getTypeName()},
     {id: "stage3-tag-and-fix", typename: Stage3TagAndFix.getTypeName()},
+    {id: "crit5-labels-and-replay", typename: Crit5LabelsAndReplay.getTypeName()},
+    {id: "extra-fail-show-me-why", typename: ExtraFailShowMeWhy.getTypeName()},
   ]
 }

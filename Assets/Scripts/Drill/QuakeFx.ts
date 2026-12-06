@@ -3,7 +3,7 @@ import {DrillController} from "./DrillController"
 import {DrillState} from "./DrillStateMachine"
 import {intensity} from "./QuakeTimeline"
 
-const SHAKING: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding"]
+const SHAKING: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding", "Replay"]
 
 /**
  * Sells the shake without moving the camera: a slow soft pulse at the edge of the view and dust

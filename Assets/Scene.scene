@@ -205,7 +205,8 @@
   Enabled: true
   ScriptAsset: !<reference> de9d912c-dcfb-4f5e-8df1-734c96ffba91
   ScriptInputsDefault:
-    {}
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -216,6 +217,8 @@
       height: !<float> 25.000000
       buttonLabel: Start
       buttonName: StartButton
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -434,6 +437,8 @@
   ScriptInputsDefault:
     buttonLabel: true
     buttonName: true
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -444,6 +449,8 @@
       height: !<float> 25.000000
       buttonLabel: ""
       buttonName: ""
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -897,6 +904,25 @@
     []
   Components:
     - !<own> b50df360-3a62-45f3-9918-9c549ebe6f31
+- !<SceneObject/26cb559d-82f2-401f-96e3-e8d2e1f61b73>
+  PrefabRemaps:
+    - 26cb559d-82f2-401f-96e3-e8d2e1f61b73: 10de70e1-dcf1-420d-6367-357e3c528b96
+    - 7a4995ce-b6b9-4afd-80a0-ea93fa66748b: 6acb56a8-437e-4bae-5e6f-4b6abd5db066
+    - 8052478a-8f8c-419c-8ceb-6e707790dbcb: f7aa5dec-5264-4d36-5c80-120da8cb9618
+    - e9aeb148-eba8-46f0-b8bb-d38356869b63: 21be1c97-aff1-4d87-68bc-9d9724214eee
+    - f857382c-9a30-483c-af26-7e692119936f: 75234d56-91b6-4558-7090-d3cf86975c62
+  Name: GhostMesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> e9aeb148-eba8-46f0-b8bb-d38356869b63
+  Components:
+    []
 - !<SceneObject/285b1254-18df-49b1-815e-f0cab1e8a089>
   PrefabRemaps:
     []
@@ -1154,6 +1180,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/32bc79ac-379a-4504-a046-9e60fbd2936e>
+  PrefabRemaps:
+    []
+  Name: ReplayText
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b1984b1b-33bd-40f5-b9c9-527d42b8511a
 - !<RenderMeshVisual/3341619e-f820-4c1e-a57a-a4624470d8bb>
   PrefabRemaps:
     []
@@ -1206,6 +1247,21 @@
   Children:
     - !<own> c66ddd51-ffb1-4de0-9f7c-43d262ead904
     - !<own> 9c7457ca-c4f1-4ce2-a6ef-7576c54db9f5
+  Components:
+    []
+- !<SceneObject/347e40b8-d1ad-4c4e-89f6-f8e79382e514>
+  PrefabRemaps:
+    []
+  Name: ReplayContent
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 32bc79ac-379a-4504-a046-9e60fbd2936e
   Components:
     []
 - !<ScriptComponent/35d724ee-2eb7-4cac-9024-e376e94e969e>
@@ -1440,6 +1496,26 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<RenderMeshVisual/3c95c2d6-abd4-4fb2-8df5-dc504931e2ea>
+  PrefabRemaps:
+    []
+  Name: geometry_0
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c02191de-6160-4a3d-9a17-84c9d64b1ece
+  Mesh: !<reference> e92342b2-de0c-4ff9-97f0-46150801b7f1
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/3dfd49b2-ef01-4b9a-b42b-284c2a402d20>
   PrefabRemaps:
     []
@@ -1621,7 +1697,8 @@
   Enabled: true
   ScriptAsset: !<reference> de9d912c-dcfb-4f5e-8df1-734c96ffba91
   ScriptInputsDefault:
-    {}
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -1632,6 +1709,8 @@
       height: !<float> 25.000000
       buttonLabel: Arm drill
       buttonName: ArmButton
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -1682,6 +1761,21 @@
     []
   Components:
     - !<own> 7ca2cb83-b747-4b5b-ac66-aa3681aa9584
+- !<SceneObject/47bcd3d3-2704-49f5-a626-7c2703ef96b1>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> eb3158df-acd7-44f4-93c8-3f2a5ab5b925
+  Components:
+    []
 - !<RenderMeshVisual/48000247-fbe7-4059-8653-a930604e675f>
   PrefabRemaps:
     []
@@ -1818,6 +1912,7 @@
     - !<own> d73560a3-c7f4-405c-9736-a32b86fcf34d
     - !<own> 427f55a8-36f1-4abc-a56c-f2347d34a30c
     - !<own> 3802e3b9-cca6-4f87-84e0-f3177cec6835
+    - !<own> d6077347-b01b-40df-a817-4eb617990126
 - !<SceneObject/52e53591-83c1-474c-92a7-06a13bac4700>
   PrefabRemaps:
     []
@@ -1984,6 +2079,8 @@
     - !<own> 2cd10d80-498f-4c4e-a706-a673bdd08b9e
     - !<own> 2c66d03a-e676-44e4-9157-78ea563e656e
     - !<own> 834d9593-462e-4363-9ff8-e4bd068d698d
+    - !<own> 6b39e227-ceca-42ca-b133-e7b506619a88
+    - !<own> f7b6d9de-af16-4705-8d1e-1f615cee37fc
   Components:
     []
 - !<RenderMeshVisual/5db92721-a60a-48c4-96b9-963fc2cc2d47>
@@ -2179,6 +2276,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/66aa4a81-4980-49c2-93d7-79f7940de6f9>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 47bcd3d3-2704-49f5-a626-7c2703ef96b1
+  Components:
+    []
 - !<RenderMeshVisual/66b7c599-56e3-4e91-a23f-5ed2db73f2ce>
   PrefabRemaps:
     []
@@ -2223,6 +2335,8 @@
   ScriptInputsDefault:
     buttonLabel: true
     buttonName: true
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -2233,6 +2347,8 @@
       height: !<float> 9.000000
       buttonLabel: ""
       buttonName: ""
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -2286,6 +2402,21 @@
     []
   Components:
     - !<own> e0f3deb7-328d-4f66-a861-d159be400629
+- !<SceneObject/6b39e227-ceca-42ca-b133-e7b506619a88>
+  PrefabRemaps:
+    []
+  Name: Ghost_Doorway
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 150.000000, y: 0.000000, z: 235.000000}
+    Rotation: {x: 0.000000, y: 33.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> e9d673ab-5782-4697-b8c8-5f7248bc592a
+  Components:
+    []
 - !<AudioComponent/6b795c86-1a31-4930-8e40-267dccad5cc1>
   PrefabRemaps:
     []
@@ -2559,6 +2690,8 @@
   ScriptInputsDefault:
     buttonLabel: true
     buttonName: true
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -2569,6 +2702,8 @@
       height: !<float> 9.000000
       buttonLabel: ""
       buttonName: ""
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -2634,6 +2769,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 7f58aa0a-491d-4d83-94d2-c68009e69f30
+  Components:
+    []
+- !<SceneObject/7a4995ce-b6b9-4afd-80a0-ea93fa66748b>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> f857382c-9a30-483c-af26-7e692119936f
   Components:
     []
 - !<SceneObject/7ad67042-c5c4-4efb-8141-430dd971cc84>
@@ -2743,7 +2893,8 @@
   Enabled: true
   ScriptAsset: !<reference> de9d912c-dcfb-4f5e-8df1-734c96ffba91
   ScriptInputsDefault:
-    {}
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -2754,6 +2905,8 @@
       height: !<float> 25.000000
       buttonLabel: Fix my room
       buttonName: FixButton
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -2808,6 +2961,26 @@
   MaxDistance: 100.000000
   EnableDirectivityEffect: false
   EnablePositionEffect: false
+- !<RenderMeshVisual/8052478a-8f8c-419c-8ceb-6e707790dbcb>
+  PrefabRemaps:
+    []
+  Name: geometry_0
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c02191de-6160-4a3d-9a17-84c9d64b1ece
+  Mesh: !<reference> e92342b2-de0c-4ff9-97f0-46150801b7f1
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/80ce6e4a-1861-4108-899b-9a601ac201e3>
   PrefabRemaps:
     []
@@ -2928,6 +3101,8 @@
   ScriptInputsDefault:
     buttonLabel: true
     buttonName: true
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -2938,6 +3113,8 @@
       height: !<float> 9.000000
       buttonLabel: ""
       buttonName: ""
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -3135,8 +3312,10 @@
       label: !<reference.Text> 8d1b0948-6e43-4c48-abdf-89ce96071f2f
       width: !<float> 40.000000
       height: !<float> 25.000000
-      buttonLabel: Done
-      buttonName: DoneButton
+      buttonLabel: Show me why
+      buttonName: DebriefWhyButton
+      button2Label: Done
+      button2Name: DoneButton
   ScriptTypes:
     "":
       {}
@@ -3640,6 +3819,8 @@
   ScriptInputsDefault:
     buttonLabel: true
     buttonName: true
+    button2Label: true
+    button2Name: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -3650,6 +3831,8 @@
       height: !<float> 9.000000
       buttonLabel: ""
       buttonName: ""
+      button2Label: ""
+      button2Name: ""
   ScriptTypes:
     "":
       {}
@@ -3943,6 +4126,91 @@
   MaxDistance: 100.000000
   EnableDirectivityEffect: false
   EnablePositionEffect: false
+- !<Text/b1984b1b-33bd-40f5-b9c9-527d42b8511a>
+  PrefabRemaps:
+    []
+  Name: Text
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Text: Armed
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
+  Editable: false
+  ShowEditingPreview: true
+  TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
+  SizeToFit: false
+  FontSize: 100.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
+  LayoutRect:
+    left: -7.500000
+    bottom: -2.250000
+    right: 7.500000
+    top: 2.250000
+  DebugRenderLayoutRect: false
+  OverflowVertical: Overflow
+  OverflowHorizontal: Wrap
+  Fill: !<TextFill>
+    Mode: Solid
+    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    Texture: !<reference> 00000000-0000-0000-0000-000000000000
+    ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    TileCount: 5.000000
+    TileZone: Rect
+    TextureStretch: FitWidth
+  BlendMode: PremultipliedAlphaAuto
+  Outline: !<OutlineSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Size: 0.250000
+  Dropshadow: !<DropshadowSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    OffsetX: 0.250000
+    OffsetY: 0.250000
+  Background: !<BackgroundSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Margins:
+      left: 0.000000
+      bottom: 0.000000
+      right: 0.000000
+      top: 0.000000
+    CornerRadius: 0.000000
+  AdvancedLayout: !<TextAdvancedLayout>
+    ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+    LetterSpacing: 0.000000
+    LineSpacing: 1.000000
+    CapitalizationOverride: None
+  DepthTest: false
+  TwoSided: false
 - !<SceneObject/b1c178b2-3812-40ef-b3ba-b3da64a00c29>
   PrefabRemaps:
     []
@@ -4438,6 +4706,7 @@
       scoreCard: !<MappingBased.AssignableType_5> 7f4eecc8-fbde-4644-8244-0894dda76cea
       failCard: !<MappingBased.AssignableType_6> ef74bd55-152f-4481-b660-1a9e496b9b29
       debriefCard: !<MappingBased.AssignableType_7> 8e505f4d-8850-4bef-a9cf-8cbc85cfdc99
+      replayCard: !<MappingBased.AssignableType_8> ecea097e-abde-4886-8fb5-144548fe7d6b
       dropCue: !<reference.SceneObject> 2cb4dbcc-9602-4f89-a939-1037e43825ca
       tableGlow: !<reference.SceneObject> 2d48bed6-b06a-4d2b-94f7-369fb09b07a8
       holdRing: !<reference.SceneObject> c3972523-b6e4-47e7-a079-fe83a4f06764
@@ -4641,6 +4910,27 @@
     []
   Components:
     - !<own> 7fda9c8b-4839-430b-ad53-203d55b22a1f
+- !<ScriptComponent/d6077347-b01b-40df-a817-4eb617990126>
+  PrefabRemaps:
+    []
+  Name: GhostReplay
+  Enabled: true
+  ScriptAsset: !<reference> 0197cab2-c977-494c-92b4-a8ef1325e97b
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      controller: !<MappingBased.AssignableType_1> 10d728f1-57e1-4d4e-9a0c-3e366b19de18
+      player: !<MappingBased.AssignableType_2> a9bf3790-c311-4918-b6d6-cd1c05ced08c
+      ghosts: !<reference.SceneObject[]>
+        - !<reference> 6b39e227-ceca-42ca-b133-e7b506619a88
+        - !<reference> f7b6d9de-af16-4705-8d1e-1f615cee37fc
+      material: !<reference.Material> d3868978-4f44-499c-8509-3fdd63d65e6c
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/d6e38e3a-7d97-4567-b6d6-6db6fd6b6e95>
   PrefabRemaps:
     - 6032e7e1-196e-4207-b50c-e3f581b6d2c1: 46cc2ef1-e914-49b9-5db2-88672004a142
@@ -4977,6 +5267,21 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<SceneObject/e5c66f67-dc94-422a-a027-6b60e1bb8c62>
+  PrefabRemaps:
+    []
+  Name: ReplayCard
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -15.000000, z: -100.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 347e40b8-d1ad-4c4e-89f6-f8e79382e514
+  Components:
+    - !<own> ecea097e-abde-4886-8fb5-144548fe7d6b
 - !<RenderMeshVisual/e67757f0-37e4-45b4-99b9-4bbcad57d739>
   PrefabRemaps:
     []
@@ -5036,6 +5341,55 @@
     - !<own> e23d7041-4420-40bb-998e-3975f2a65533
   Components:
     []
+- !<SceneObject/e9aeb148-eba8-46f0-b8bb-d38356869b63>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7a4995ce-b6b9-4afd-80a0-ea93fa66748b
+  Components:
+    []
+- !<SceneObject/e9d673ab-5782-4697-b8c8-5f7248bc592a>
+  PrefabRemaps:
+    - 3c95c2d6-abd4-4fb2-8df5-dc504931e2ea: f7aa5dec-5264-4d36-5c80-120da8cb9618
+    - 47bcd3d3-2704-49f5-a626-7c2703ef96b1: 6acb56a8-437e-4bae-5e6f-4b6abd5db066
+    - 66aa4a81-4980-49c2-93d7-79f7940de6f9: 21be1c97-aff1-4d87-68bc-9d9724214eee
+    - e9d673ab-5782-4697-b8c8-5f7248bc592a: 10de70e1-dcf1-420d-6367-357e3c528b96
+    - eb3158df-acd7-44f4-93c8-3f2a5ab5b925: 75234d56-91b6-4558-7090-d3cf86975c62
+  Name: GhostMesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 66aa4a81-4980-49c2-93d7-79f7940de6f9
+  Components:
+    []
+- !<SceneObject/eb3158df-acd7-44f4-93c8-3f2a5ab5b925>
+  PrefabRemaps:
+    []
+  Name: geometry_0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.850000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 3c95c2d6-abd4-4fb2-8df5-dc504931e2ea
 - !<SceneObject/ebac0821-ae77-4c1b-a0b8-66e8ea76a22a>
   PrefabRemaps:
     []
@@ -5052,6 +5406,29 @@
     - !<own> 6f052913-da98-49e4-90b7-8f16683251d0
   Components:
     []
+- !<ScriptComponent/ecea097e-abde-4886-8fb5-144548fe7d6b>
+  PrefabRemaps:
+    []
+  Name: Card
+  Enabled: true
+  ScriptAsset: !<reference> de9d912c-dcfb-4f5e-8df1-734c96ffba91
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      content: !<reference.SceneObject> 347e40b8-d1ad-4c4e-89f6-f8e79382e514
+      label: !<reference.Text> b1984b1b-33bd-40f5-b9c9-527d42b8511a
+      width: !<float> 40.000000
+      height: !<float> 25.000000
+      buttonLabel: Again
+      buttonName: AgainButton
+      button2Label: Done
+      button2Name: WrapDoneButton
+  ScriptTypes:
+    "":
+      {}
 - !<RenderMeshVisual/ed04ef04-7a56-437b-9b11-ae56e9078c27>
   PrefabRemaps:
     []
@@ -5090,6 +5467,8 @@
       height: !<float> 25.000000
       buttonLabel: Try again
       buttonName: TryAgainButton
+      button2Label: Show me why
+      button2Name: FailWhyButton
   ScriptTypes:
     "":
       {}
@@ -5163,6 +5542,7 @@
     - !<own> bf53934e-04ce-4cf5-97b4-14a1b1f1bb47
     - !<own> 019a1e1d-40f8-4a5c-a2df-ddee76031dda
     - !<own> 579faf87-4784-4aaa-8a31-95922c866ee9
+    - !<own> e5c66f67-dc94-422a-a027-6b60e1bb8c62
   Components:
     []
 - !<Text/f6e675a1-e9fe-4ed1-a6e3-3a6b4e0ca265>
@@ -5250,6 +5630,36 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<SceneObject/f7b6d9de-af16-4705-8d1e-1f615cee37fc>
+  PrefabRemaps:
+    []
+  Name: Ghost_ExitPath
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 85.000000, y: 0.000000, z: 130.000000}
+    Rotation: {x: 0.000000, y: 33.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 26cb559d-82f2-401f-96e3-e8d2e1f61b73
+  Components:
+    []
+- !<SceneObject/f857382c-9a30-483c-af26-7e692119936f>
+  PrefabRemaps:
+    []
+  Name: geometry_0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.850000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8052478a-8f8c-419c-8ceb-6e707790dbcb
 - !<SceneObject/faafd6ea-9abb-4e34-a58a-b6d2f77c541b>
   PrefabRemaps:
     []

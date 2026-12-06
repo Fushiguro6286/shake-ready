@@ -22,6 +22,7 @@ export class DrillView extends BaseScriptComponent {
   @input scoreCard: Card
   @input failCard: Card
   @input debriefCard: Card
+  @input replayCard: Card
   @input dropCue: SceneObject
   @input tableGlow: SceneObject
   @input holdRing: SceneObject
@@ -42,13 +43,17 @@ export class DrillView extends BaseScriptComponent {
       "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nPractice only. This does not detect earthquakes.",
     )
     this.debriefCard.setText(
-      "Fix your room\nThe labels show what to fix before a real quake.\nPractise this twice a year.",
+      "Fix your room\nThe labels show what to fix before a real quake.\nPinch Show me why to see what would have hit you elsewhere.",
     )
     this.startCard.onButton(() => this.controller.start())
     this.prepareCard.onButton(() => this.controller.arm())
     this.failCard.onButton(() => this.controller.reset())
+    this.failCard.onButton2(() => this.controller.replay())
     this.scoreCard.onButton(() => this.controller.debrief())
-    this.debriefCard.onButton(() => this.controller.reset())
+    this.debriefCard.onButton(() => this.controller.replay())
+    this.debriefCard.onButton2(() => this.controller.reset())
+    this.replayCard.onButton(() => this.controller.again())
+    this.replayCard.onButton2(() => this.controller.reset())
     this.render(sm.state)
   }
 
@@ -78,6 +83,16 @@ export class DrillView extends BaseScriptComponent {
 
     if (s === "Debrief") this.debriefCard.show(head)
     else this.debriefCard.hide()
+
+    if (s === "Replay") {
+      this.replayCard.setText(
+        sm.replayDone
+          ? "Practise this twice a year."
+          : "Show me why: the same quake again.\nTurn toward the door. The ghosts show where you might have stood.",
+      )
+      this.replayCard.setButtonVisible(sm.replayDone)
+      this.replayCard.show(head)
+    } else this.replayCard.hide()
 
     if (s === "Armed") {
       this.armedCard.setText(

@@ -4,6 +4,7 @@ import {DEFAULT_EVENT_TIMEOUT_MS, findSceneObjectByName, nextFrame, sleep} from 
 import {CONFIG} from "../Drill/Config"
 import {DrillController} from "../Drill/DrillController"
 import {QuakeAudio} from "../Drill/QuakeAudio"
+import {GhostReplay} from "../Drill/GhostReplay"
 import {Head, TAG_IDS} from "../Drill/DrillStateMachine"
 
 // Head positions in room space (y = height above the floor, cm). The table centre is at z = -100.
@@ -40,6 +41,12 @@ export async function pinch(name: string): Promise<void> {
 
 export const DOORWAY: Head = {x: 150, y: 150, z: 235} // standing inside the door frame
 export const ON_EXIT_PATH: Head = {x: 85, y: 150, z: 130} // partway from the start spot to the door
+
+export function ghosts(): GhostReplay {
+  const obj = findSceneObjectByName("QuakeSystem")
+  if (!obj) throw new Error("QuakeSystem not found")
+  return obj.getComponent(GhostReplay.getTypeName()) as GhostReplay
+}
 
 export function quakeAudio(): QuakeAudio {
   const obj = findSceneObjectByName("QuakeSystem")

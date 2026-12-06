@@ -4,7 +4,7 @@ import {Fall, FALLS, swayAngle, SWAYS, Vec} from "./QuakeTimeline"
 
 const DEG = Math.PI / 180
 const ARC = 15 // cm of extra lift on each fall so it reads as tossed, not slid
-const QUAKE_STATES: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding", "Success", "Fail"]
+const QUAKE_STATES: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding", "Success", "Fail", "Replay"]
 
 type Rest = {obj: SceneObject; localPos: vec3; localRot: quat; worldPos: vec3; worldRot: quat}
 
@@ -19,8 +19,6 @@ export class QuakePlayer extends BaseScriptComponent {
   @hint("Room root: props are found by name under it; its origin is the floor")
   room: SceneObject
 
-  /** When false (ghost replay, Stage 4) something else calls apply(t). */
-  driveFromDrill = true
   private rest: {[name: string]: Rest} = {}
   private lastT = 0
   private posed = false
@@ -69,7 +67,6 @@ export class QuakePlayer extends BaseScriptComponent {
   }
 
   private onUpdate(): void {
-    if (!this.driveFromDrill) return
     const sm = this.controller.sm
     if (QUAKE_STATES.indexOf(sm.state) >= 0) this.apply(sm.quakeTime)
     else if (this.posed) this.restore()
