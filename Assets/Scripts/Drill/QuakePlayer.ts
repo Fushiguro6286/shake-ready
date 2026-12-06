@@ -5,7 +5,8 @@ import {Fall, FALLS, swayAngle, SWAYS, Vec} from "./QuakeTimeline"
 
 const DEG = Math.PI / 180
 const ARC = 15 // cm of extra lift on each fall so it reads as tossed, not slid
-const QUAKE_STATES: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding", "Success", "Fail", "Replay"]
+const QUAKE_STATES: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding", "Success", "Replay"]
+const SETTLE_DAMPING = 3 // after a fail, sways die out at this rate (1/s)
 
 type Rest = {obj: SceneObject; localPos: vec3; localRot: quat; worldPos: vec3; worldRot: quat}
 
@@ -23,6 +24,7 @@ export class QuakePlayer extends BaseScriptComponent {
   private rest: {[name: string]: Rest} = {}
   private lastT = 0
   private posed = false
+  private settleTime = 0 // seconds since a fail stopped the quake clock
   private impactListeners: ((fall: Fall, worldPos: vec3) => void)[] = []
 
   onAwake(): void {
@@ -37,10 +39,8 @@ export class QuakePlayer extends BaseScriptComponent {
 
   apply(t: number): void {
     if (t < this.lastT) this.lastT = 0 // time went back: replay from the start
-    const low = this.controller.sm.lowIntensity
-    const falls = low ? FALLS.filter((f) => !f.flavour) : FALLS
-    const sway = low ? CONFIG.lowSway : 1
-    for (const s of SWAYS) this.applySway(s.prop, s.kind, sway * swayAngle(s, t), s.pivotDown || 0)
+    const falls = this.falls()
+    for (const s of SWAYS) this.applySway(s.prop, s.kind, this.swayScale() * swayAngle(s, t), s.pivotDown || 0)
     for (const f of falls) this.applyFall(f, t)
     for (const f of falls) {
       const land = f.start + f.duration
@@ -72,8 +72,34 @@ export class QuakePlayer extends BaseScriptComponent {
 
   private onUpdate(): void {
     const sm = this.controller.sm
+    if (sm.state === "Fail") {
+      this.settleTime += getDeltaTime()
+      this.settle(sm.quakeTime, this.settleTime)
+      return
+    }
+    this.settleTime = 0
     if (QUAKE_STATES.indexOf(sm.state) >= 0) this.apply(sm.quakeTime)
     else if (this.posed) this.restore()
+  }
+
+  /**
+   * A fail stops the quake clock at failT. Rather than freeze props mid-air, let anything already
+   * falling land and let the sways die out. Nothing new starts falling and no thuds fire.
+   */
+  private settle(failT: number, dt: number): void {
+    const k = this.swayScale() * Math.exp(-SETTLE_DAMPING * dt)
+    for (const s of SWAYS) this.applySway(s.prop, s.kind, k * swayAngle(s, failT + dt), s.pivotDown || 0)
+    for (const f of this.falls()) this.applyFall(f, f.start <= failT ? failT + dt : failT)
+    this.lastT = failT
+    this.posed = true
+  }
+
+  private falls(): Fall[] {
+    return this.controller.sm.lowIntensity ? FALLS.filter((f) => !f.flavour) : FALLS
+  }
+
+  private swayScale(): number {
+    return this.controller.sm.lowIntensity ? CONFIG.lowSway : 1
   }
 
   private captureRest(): void {

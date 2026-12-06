@@ -33,8 +33,12 @@ export class Card extends BaseScriptComponent {
   private listeners2: (() => void)[] = []
   private buttons: SceneObject[] = []
   private options = 0
+  private grow = 1 // 0 -> 1 while the card eases in after appearing
+  private baseScale: vec3
 
   onAwake(): void {
+    this.baseScale = this.content.getTransform().getLocalScale()
+    this.createEvent("UpdateEvent").bind(() => this.easeIn())
     const backing = createChildSceneObjectWithParentLayer("Backing", this.content)
     const rect = backing.createComponent(RoundedRectangle.getTypeName()) as RoundedRectangle
     rect.size = new vec2(this.width, this.height)
@@ -99,7 +103,7 @@ export class Card extends BaseScriptComponent {
     const d = viewer.sub(t.getWorldPosition())
     const flat = new vec3(d.x, 0, d.z).normalize()
     t.setWorldRotation(quat.lookAt(flat, vec3.up()))
-    this.content.enabled = true
+    this.appear()
     this.drawOnTop(this.content)
   }
 
@@ -112,8 +116,21 @@ export class Card extends BaseScriptComponent {
     const t = this.getSceneObject().getTransform()
     t.setWorldPosition(pos)
     t.setWorldRotation(quat.lookAt(flat.uniformScale(-1), vec3.up()))
-    this.content.enabled = true
+    this.appear()
     this.drawOnTop(this.content)
+  }
+
+  /** Enable the content; a card that was hidden grows in gently instead of popping. */
+  private appear(): void {
+    if (!this.content.enabled) this.grow = 0
+    this.content.enabled = true
+  }
+
+  private easeIn(): void {
+    if (this.grow >= 1) return
+    this.grow = Math.min(1, this.grow + getDeltaTime() / CONFIG.cardAppearTime)
+    const e = 1 - Math.pow(1 - this.grow, 3) // ease-out cubic
+    this.content.getTransform().setLocalScale(this.baseScale.uniformScale(0.9 + 0.1 * e))
   }
 
   private drawOnTop(obj: SceneObject): void {

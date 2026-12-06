@@ -34,6 +34,7 @@ export const CONFIG = {
   dropCueDistance: 100, // DROP cue: centre of view, 1 m away
   followSpeed: 6, // how quickly view-following UI catches up (higher = snappier)
   holdMeterLength: 20,
+  cardAppearTime: 0.25, // seconds for a card to ease in (a gentle grow, no flash)
 
   // Feel (visual/audio only; never decides outcomes)
   volumeCap: 0.8, // every sound's volume is multiplied by this

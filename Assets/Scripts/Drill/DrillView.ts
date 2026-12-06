@@ -114,7 +114,7 @@ export class DrillView extends BaseScriptComponent {
           : "Show me why: the same quake again.\nTurn toward the door. The ghosts show where you might have stood.",
       )
       this.replayCard.setButtonVisible(sm.replayDone)
-      this.replayCard.show(head)
+      if (this.last !== "Replay") this.replayCard.show(head) // the wrap-up text changes in place, no jump
     } else this.replayCard.hide()
 
     if (s === "Armed") {
