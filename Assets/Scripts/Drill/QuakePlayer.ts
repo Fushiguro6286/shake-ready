@@ -8,7 +8,8 @@ const ARC = 15 // cm of extra lift on each fall so it reads as tossed, not slid
 const QUAKE_STATES: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding", "Success", "Replay"]
 const SETTLE_DAMPING = 3 // after a fail, sways die out at this rate (1/s)
 
-type Rest = {obj: SceneObject; localPos: vec3; localRot: quat; worldPos: vec3; worldRot: quat}
+// roomPos/roomRot: the rest pose in room space, so it stays right if the room is placed on a real floor
+type Rest = {obj: SceneObject; localPos: vec3; localRot: quat; roomPos: vec3; roomRot: quat}
 
 /**
  * Poses the props from the quake timeline. Stateless in time: pose(t) depends only on t, so the live
@@ -111,12 +112,13 @@ export class QuakePlayer extends BaseScriptComponent {
         continue
       }
       const t = obj.getTransform()
+      const room = this.room.getTransform()
       this.rest[name] = {
         obj,
         localPos: t.getLocalPosition(),
         localRot: t.getLocalRotation(),
-        worldPos: t.getWorldPosition(),
-        worldRot: t.getWorldRotation(),
+        roomPos: room.getInvertedWorldTransform().multiplyPoint(t.getWorldPosition()),
+        roomRot: room.getWorldRotation().invert().multiply(t.getWorldRotation()),
       }
     }
   }
@@ -146,11 +148,12 @@ export class QuakePlayer extends BaseScriptComponent {
     }
     const u = Math.min(1, (t - f.start) / f.duration)
     const to = this.toWorld(f.to)
-    const from = r.worldPos
+    const from = this.room.getTransform().getWorldTransform().multiplyPoint(r.roomPos)
     // Horizontal moves at constant speed; height accelerates like a drop, with a small toss.
     const y = from.y + (to.y - from.y) * u * u + ARC * 4 * u * (1 - u)
     tr.setWorldPosition(new vec3(from.x + (to.x - from.x) * u, y, from.z + (to.z - from.z) * u))
-    tr.setWorldRotation(quat.slerp(r.worldRot, this.toWorldRot(f.endRot), u))
+    const fromRot = this.room.getTransform().getWorldRotation().multiply(r.roomRot)
+    tr.setWorldRotation(quat.slerp(fromRot, this.toWorldRot(f.endRot), u))
   }
 
   private toWorld(p: Vec): vec3 {

@@ -4597,6 +4597,7 @@
   Components:
     - !<own> 10d728f1-57e1-4d4e-9a0c-3e366b19de18
     - !<own> cad4b2ae-6d95-425e-ad34-f7ff19ba8549
+    - !<own> d2dbad36-e40d-4cfe-aefa-5016e19d34eb
 - !<ScriptComponent/bd2b1c65-f39f-4d12-a289-7d8c2a3f7d39>
   PrefabRemaps:
     []
@@ -4934,6 +4935,7 @@
       holdMeterFill: !<reference.SceneObject> 8ad323bd-e151-46bc-b8b5-6b32f39ac27d
       coverRing: !<reference.SceneObject> cbea2c8f-5e9e-4110-a833-1be12d8d54dc
       coverText: !<reference.Text> 9ae6fe63-eaa3-445e-b2e7-ba216ad82fd1
+      realRoom: !<MappingBased.AssignableType_9> d2dbad36-e40d-4cfe-aefa-5016e19d34eb
   ScriptTypes:
     "":
       {}
@@ -5101,6 +5103,29 @@
     - !<own> 31a13335-7d15-42f7-b2c0-7e4ece152641
   Components:
     - !<own> 86f2db23-28f6-434e-bc38-f8627941a6ea
+- !<ScriptComponent/d2dbad36-e40d-4cfe-aefa-5016e19d34eb>
+  PrefabRemaps:
+    []
+  Name: RealRoom
+  Enabled: true
+  ScriptAsset: !<reference> 6aeb7a65-829d-4195-83ad-0f053ae7cd06
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      controller: !<MappingBased.AssignableType_1> 10d728f1-57e1-4d4e-9a0c-3e366b19de18
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      room: !<reference.SceneObject> 5d0702fd-6356-4597-9448-8a02cc84cb7f
+      markers: !<MappingBased.AssignableType_2[]>
+        - !<reference> a07596f1-91b0-4d03-8845-de64142c7106
+        - !<reference> 35d724ee-2eb7-4cac-9024-e376e94e969e
+        - !<reference> 65bf27ca-51b8-4090-908f-f0e2f3700e85
+        - !<reference> 9046350e-11ea-4bc8-8a51-8537dcb8696b
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/d33e4f51-1ba3-45a0-953c-b92bf0463593>
   PrefabRemaps:
     []

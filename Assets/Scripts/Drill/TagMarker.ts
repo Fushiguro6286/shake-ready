@@ -45,8 +45,13 @@ export class TagMarker extends BaseScriptComponent {
     })
   }
 
-  private get id(): TagId {
+  get id(): TagId {
     return this.tagId as TagId
+  }
+
+  /** Real glasses: move the label to the user's own furniture (a world position). */
+  pinLabel(at: vec3): void {
+    this.label.getSceneObject().getTransform().setWorldPosition(at)
   }
 
   private render(s: DrillState): void {

@@ -41,6 +41,7 @@
     holdMeterFill: false
     holdRing: false
     prepareCard: false
+    realRoom: false
     replayCard: false
     scoreCard: false
     startCard: false
@@ -70,6 +71,7 @@
       holdMeterFill: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       coverRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       coverText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      realRoom: !<MappingBased.AssignableType_9> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -90,3 +92,4 @@
     - // @input SceneObject holdMeterFill
     - "// @input SceneObject coverRing {\"hint\":\"\\\"I can't drop\\\" mode: ring floating in front of you, with its guidance text\"}"
     - // @input Component.Text coverText
+    - '// @input AssignableType_9 realRoom {"hint":"Real-glasses floor finding and furniture tagging"}'

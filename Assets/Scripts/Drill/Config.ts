@@ -63,6 +63,13 @@ export const CONFIG = {
   coverRingDistance: 45,
   coverRingBelowEye: 12,
 
+  // Real glasses only (RealRoom): find the floor by gaze, pin labels on your own furniture
+  floorRayLength: 400, // how far the gaze ray reaches
+  floorMinBelowEye: 80, // a level surface must be this far below the eyes to count as the floor...
+  floorMaxBelowEye: 220, // ... and no further than this
+  floorSamples: 5, // level hits to collect; their median becomes the floor
+  realLabelLift: 15, // a real-furniture label floats this far above the pinched spot
+
   // Ghost replay (visual only)
   ghostHitRadius: 40, // a landing this close (floor distance) to a ghost counts as hitting it
   ghostFlashTime: 0.8, // seconds for one soft red flash to fade; a single fade, never a strobe

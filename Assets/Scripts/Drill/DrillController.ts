@@ -29,8 +29,13 @@ export class DrillController extends BaseScriptComponent {
 
   head(): Head {
     if (this.simulatedHead) return this.simulatedHead
-    const p = this.camera.getTransform().getWorldPosition().sub(this.room.getTransform().getWorldPosition())
+    const p = this.toRoom(this.camera.getTransform().getWorldPosition())
     return {x: p.x, y: p.y, z: p.z}
+  }
+
+  /** World point to room space (y = height above the floor); on glasses the room may be moved and turned. */
+  toRoom(world: vec3): vec3 {
+    return this.room.getTransform().getInvertedWorldTransform().multiplyPoint(world)
   }
 
   /** Test hook: step the clock by `seconds` in small frames. */

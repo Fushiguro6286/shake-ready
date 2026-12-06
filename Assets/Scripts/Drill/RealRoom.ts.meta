@@ -1,0 +1,57 @@
+- !<AssetImportMetadata/392c2f47-9570-4ee1-8610-8eccee48a41e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 6aeb7a65-829d-4195-83ad-0f053ae7cd06
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 6aeb7a65-829d-4195-83ad-0f053ae7cd06
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b165ae32-2af9-4017-bc9b-090ca639499c
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b165ae32-2af9-4017-bc9b-090ca639499c>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 29e7fb5e-3444-443d-b0c8-92e3d7cf9a1a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    controller: false
+    markers: false
+    room: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      room: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      markers: !<MappingBased.AssignableType_2[]>
+        []
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - // @input SceneObject camera
+    - '// @input SceneObject room {"hint":"Room root; its origin is the virtual floor under the start spot"}'
+    - '// @input AssignableType_2[] markers {"hint":"In tagging order: table, shelf, window, sofa"}'

@@ -17,6 +17,7 @@ import {Crit5LabelsAndReplay} from "./Crit5LabelsAndReplay"
 import {ExtraFailShowMeWhy} from "./ExtraFailShowMeWhy"
 import {ExtraStopFromEveryState} from "./ExtraStopFromEveryState"
 import {Stage5Options} from "./Stage5Options"
+import {DeviceRealRoom} from "./DeviceRealRoom"
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -39,5 +40,6 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "extra-fail-show-me-why", typename: ExtraFailShowMeWhy.getTypeName()},
     {id: "extra-stop-from-every-state", typename: ExtraStopFromEveryState.getTypeName()},
     {id: "stage5-options", typename: Stage5Options.getTypeName()},
+    {id: "device-real-room", typename: DeviceRealRoom.getTypeName()},
   ]
 }

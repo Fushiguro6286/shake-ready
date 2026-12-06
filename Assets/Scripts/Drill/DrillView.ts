@@ -1,7 +1,9 @@
 import {Card} from "./Card"
 import {CONFIG} from "./Config"
 import {DrillController} from "./DrillController"
-import {DrillState, FailReason} from "./DrillStateMachine"
+import {DrillState, FailReason, TAG_IDS, TagId} from "./DrillStateMachine"
+import {onDevice, RealRoom} from "./RealRoom"
+import {TAG_TEXT} from "./TagMarker"
 
 const FAIL_TEXT: Record<FailReason, string> = {
   no_drop: "Drop first\nDrop before the quake drops you.",
@@ -14,6 +16,11 @@ const FAIL_TEXT: Record<FailReason, string> = {
 // "I can't drop" guidance, adapted from the CDC wording in the spec; approved by the user 2026-12-06.
 const COVER_TEXT =
   "Cover head and neck\nWheelchair: lock your wheels and protect your head and neck.\nBed or chair: cover up with blankets and pillows.\nPinch and hold the ring until the shaking stops."
+
+const START_TEXT =
+  "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nContent note: rumbling sounds and soft objects falling.\nPractice only. This does not detect earthquakes."
+// Real glasses only, until the floor is found.
+const SETUP_TEXT = "Shake Ready setup\nClear a space of about 2 x 2 m around you.\nThen look at the floor in front of you."
 
 const onOff = (b: boolean) => (b ? "On" : "Off")
 
@@ -38,6 +45,9 @@ export class DrillView extends BaseScriptComponent {
   @hint("\"I can't drop\" mode: ring floating in front of you, with its guidance text")
   coverRing: SceneObject
   @input coverText: Text
+  @input
+  @hint("Real-glasses floor finding and furniture tagging")
+  realRoom: RealRoom
 
   private last: DrillState | null = null
 
@@ -49,9 +59,7 @@ export class DrillView extends BaseScriptComponent {
   private onStart(): void {
     const sm = this.controller.sm
     sm.onChange((s) => this.render(s))
-    this.startCard.setText(
-      "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nContent note: rumbling sounds and soft objects falling.\nPractice only. This does not detect earthquakes.",
-    )
+    this.realRoom.onFloorChange(() => this.render(sm.state))
     this.startCard.addOption("CantDropToggle", () => "I can't drop (wheelchair, walker, bed): " + onOff(sm.cantDrop), () => {
       sm.cantDrop = !sm.cantDrop
     })
@@ -90,15 +98,20 @@ export class DrillView extends BaseScriptComponent {
     if (cover && !this.coverRing.enabled) this.placeCoverRing(head)
     this.coverRing.enabled = cover
 
-    if (s === "Idle") this.startCard.show(head)
-    else this.startCard.hide()
+    if (s === "Idle") {
+      const ready = this.realRoom.floorFound
+      this.startCard.setText(ready ? START_TEXT : SETUP_TEXT)
+      this.startCard.setButtonVisible(ready) // Start waits for the floor
+      this.startCard.show(head)
+    } else this.startCard.hide()
 
     if (s === "Prepare") {
       const n = sm.tagged.length
       this.prepareCard.setText(
         "Tag your room\nPinch the glowing markers on your sturdiest table, a tall shelf, the window and the sofa.\nTagged: " +
           n +
-          " of 4",
+          " of 4" +
+          this.realTagHint(sm.tagged),
       )
       this.prepareCard.setButtonVisible(sm.allTagged)
       if (this.last !== "Prepare") this.prepareCard.show(head) // don't jump to the head on every tag
@@ -158,6 +171,12 @@ export class DrillView extends BaseScriptComponent {
       const pos = t.getLocalPosition()
       t.setLocalPosition(new vec3(pos.x, pos.y, len / 2 - (len * p) / 2))
     }
+  }
+
+  /** On glasses you can tag your own furniture instead of the virtual stand-in. */
+  private realTagHint(tagged: TagId[]): string {
+    const next = TAG_IDS.filter((id) => tagged.indexOf(id) < 0)[0]
+    return onDevice() && next ? "\nOr point at your own " + TAG_TEXT[next].title.toLowerCase() + " and pinch." : ""
   }
 
   /** In front of you and a little low, facing you: within easy reach without moving. */
