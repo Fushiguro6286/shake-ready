@@ -26,6 +26,7 @@ export class Card extends BaseScriptComponent {
   buttonName: string
 
   private listeners: (() => void)[] = []
+  private buttonObj: SceneObject | null = null
 
   onAwake(): void {
     const backing = createChildSceneObjectWithParentLayer("Backing", this.content)
@@ -45,6 +46,7 @@ export class Card extends BaseScriptComponent {
 
     if (this.buttonLabel) {
       const obj = createChildSceneObjectWithParentLayer(this.buttonName || "CardButton", this.content)
+      this.buttonObj = obj
       obj.getTransform().setLocalPosition(new vec3(0, -this.height / 2 + 4, 0.2))
       const button = obj.createComponent(Button.getTypeName()) as Button
       button.setVariant({theme: "System3", shape: "Capsule", style: "Primary"})
@@ -61,6 +63,20 @@ export class Card extends BaseScriptComponent {
 
   setText(text: string): void {
     this.label.text = text
+  }
+
+  setButtonVisible(visible: boolean): void {
+    if (this.buttonObj) this.buttonObj.enabled = visible
+  }
+
+  /** Show where the card already is (e.g. a label on a room object), turned to face the viewer. */
+  showAt(viewer: vec3): void {
+    const t = this.getSceneObject().getTransform()
+    const d = viewer.sub(t.getWorldPosition())
+    const flat = new vec3(d.x, 0, d.z).normalize()
+    t.setWorldRotation(quat.lookAt(flat, vec3.up()))
+    this.content.enabled = true
+    this.drawOnTop(this.content)
   }
 
   /** Place 1 m ahead of the head, a little below eye level, facing the user. */

@@ -3,10 +3,13 @@ import {dangerImpacts} from "./QuakeTimeline"
 import {inDoorway, onExitPath} from "./Zones"
 
 // Pure drill logic: no scene access. Visuals, audio and UI only react to onChange.
-export type DrillState = "Idle" | "Armed" | "Shaking" | "Dropped" | "Covered" | "Holding" | "Success" | "Fail"
+export type DrillState = "Idle" | "Prepare" | "Armed" | "Shaking" | "Dropped" | "Covered" | "Holding" | "Success" | "Fail" | "Debrief"
 export type FailReason = "no_drop" | "no_cover" | "let_go" | "doorway" | "moved_to_exit"
 /** Head position in room space: x/z on the floor plane, y = height above the floor (cm). */
 export type Head = {x: number; y: number; z: number}
+/** Room objects you tag in Prepare (on glasses: your own furniture; in the preview: virtual stand-ins). */
+export type TagId = "table" | "shelf" | "window" | "sofa"
+export const TAG_IDS: TagId[] = ["table", "shelf", "window", "sofa"]
 
 const ACTIVE: DrillState[] = ["Shaking", "Dropped", "Covered", "Holding"]
 
@@ -26,6 +29,8 @@ export class DrillStateMachine {
   /** Seconds until the quake starts, chosen when the drill is armed. */
   armedDelay = 0
   armedTime = 0
+  /** Tagged room objects. Kept across drills (same room), so Try again does not re-ask. */
+  tagged: TagId[] = []
   private releaseTime = -1 // seconds since the ring was released; -1 = still held
   private listeners: ((state: DrillState) => void)[] = []
 
@@ -54,14 +59,34 @@ export class DrillStateMachine {
     )
   }
 
+  get allTagged(): boolean {
+    return TAG_IDS.every((id) => this.tagged.indexOf(id) >= 0)
+  }
+
+  /** Start card: begin the room audit. */
+  start(): void {
+    if (this.state === "Idle") this.go("Prepare")
+  }
+
+  tag(id: TagId): void {
+    if (this.state !== "Prepare" || this.tagged.indexOf(id) >= 0) return
+    this.tagged.push(id)
+    this.go("Prepare") // re-notify so views pick up the new tag
+  }
+
   /** Opt-in: the quake starts only after arming, at a random moment (or after 5 s in demo mode). */
   arm(random: () => number = Math.random): void {
-    if (this.state !== "Idle") return
+    if (this.state !== "Prepare" || !this.allTagged) return
     this.clear()
     this.armedDelay = this.demoMode
       ? CONFIG.demoArmedDelay
       : CONFIG.armedDelayMin + random() * (CONFIG.armedDelayMax - CONFIG.armedDelayMin)
     this.go("Armed")
+  }
+
+  /** Score card: on to fixing your room. */
+  debrief(): void {
+    if (this.state === "Success") this.go("Debrief")
   }
 
   /** Back to Idle from any state (used by Try again; Stop will use it too). */

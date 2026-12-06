@@ -32,11 +32,13 @@
     armedCard: false
     camera: false
     controller: false
+    debriefCard: false
     dropCue: false
     failCard: false
     holdMeter: false
     holdMeterFill: false
     holdRing: false
+    prepareCard: false
     scoreCard: false
     startCard: false
     tableGlow: false
@@ -52,9 +54,11 @@
     - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
       camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       startCard: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
-      armedCard: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
-      scoreCard: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
-      failCard: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      prepareCard: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      armedCard: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      scoreCard: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      failCard: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      debriefCard: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
       dropCue: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       tableGlow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       holdRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
@@ -67,9 +71,11 @@
     - // @input AssignableType_1 controller
     - // @input SceneObject camera
     - // @input AssignableType_2 startCard
-    - // @input AssignableType_3 armedCard
-    - // @input AssignableType_4 scoreCard
-    - // @input AssignableType_5 failCard
+    - // @input AssignableType_3 prepareCard
+    - // @input AssignableType_4 armedCard
+    - // @input AssignableType_5 scoreCard
+    - // @input AssignableType_6 failCard
+    - // @input AssignableType_7 debriefCard
     - // @input SceneObject dropCue
     - // @input SceneObject tableGlow
     - // @input SceneObject holdRing

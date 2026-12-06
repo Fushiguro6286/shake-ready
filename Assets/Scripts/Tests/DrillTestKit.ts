@@ -1,10 +1,10 @@
 import {DefaultLeafInteractor} from "Leaf.lspkg/Interactors/interactor/DefaultLeafInteractor"
 import {findInteractableByName} from "Leaf.lspkg/Interactors/InteractableUtils"
-import {findSceneObjectByName, nextFrame, sleep} from "Leaf.lspkg/Utils/common/Utils"
+import {DEFAULT_EVENT_TIMEOUT_MS, findSceneObjectByName, nextFrame, sleep} from "Leaf.lspkg/Utils/common/Utils"
 import {CONFIG} from "../Drill/Config"
 import {DrillController} from "../Drill/DrillController"
 import {QuakeAudio} from "../Drill/QuakeAudio"
-import {Head} from "../Drill/DrillStateMachine"
+import {Head, TAG_IDS} from "../Drill/DrillStateMachine"
 
 // Head positions in room space (y = height above the floor, cm). The table centre is at z = -100.
 export const STANDING: Head = {x: 0, y: 150, z: 0} // start spot, Stage 0 baseline height
@@ -32,7 +32,9 @@ export function textOf(name: string): string {
 export async function pinch(name: string): Promise<void> {
   const target = findInteractableByName(name, undefined, true)
   if (!target) throw new Error(name + " interactable not found or not enabled")
-  await new DefaultLeafInteractor().trigger(target)
+  const hand = new DefaultLeafInteractor()
+  hand.eventTimeoutMs = DEFAULT_EVENT_TIMEOUT_MS // a missed pinch fails with a named error instead of hanging
+  await hand.trigger(target)
   await sleep(200)
 }
 
@@ -45,7 +47,7 @@ export function quakeAudio(): QuakeAudio {
   return obj.getComponent(QuakeAudio.getTypeName()) as QuakeAudio
 }
 
-/** Freeze the clock, stand at the start spot, and press the real "Arm drill" button (demo mode). */
+/** Freeze the clock, stand at the start spot, press Start, then the real "Arm drill" button (demo mode). */
 export async function armDrill(): Promise<DrillController> {
   await sleep(1500) // cards build their UIKit buttons on start
   const ctl = controller()
@@ -53,7 +55,9 @@ export async function armDrill(): Promise<DrillController> {
   ctl.simulatedHead = STANDING
   ctl.reset()
   ctl.sm.demoMode = true
+  ctl.sm.tagged = TAG_IDS.slice() // the tagging itself is covered by Stage3TagAndFix
   await nextFrame()
+  await pinch("StartButton")
   await pinch("ArmButton")
   return ctl
 }

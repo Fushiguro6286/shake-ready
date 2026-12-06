@@ -17,14 +17,18 @@ export class DrillView extends BaseScriptComponent {
   @input controller: DrillController
   @input camera: SceneObject
   @input startCard: Card
+  @input prepareCard: Card
   @input armedCard: Card
   @input scoreCard: Card
   @input failCard: Card
+  @input debriefCard: Card
   @input dropCue: SceneObject
   @input tableGlow: SceneObject
   @input holdRing: SceneObject
   @input holdMeter: SceneObject
   @input holdMeterFill: SceneObject
+
+  private last: DrillState | null = null
 
   onAwake(): void {
     this.createEvent("OnStartEvent").bind(() => this.onStart())
@@ -37,9 +41,14 @@ export class DrillView extends BaseScriptComponent {
     this.startCard.setText(
       "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nPractice only. This does not detect earthquakes.",
     )
-    this.startCard.onButton(() => this.controller.arm())
+    this.debriefCard.setText(
+      "Fix your room\nThe labels show what to fix before a real quake.\nPractise this twice a year.",
+    )
+    this.startCard.onButton(() => this.controller.start())
+    this.prepareCard.onButton(() => this.controller.arm())
     this.failCard.onButton(() => this.controller.reset())
-    this.scoreCard.onButton(() => this.controller.reset())
+    this.scoreCard.onButton(() => this.controller.debrief())
+    this.debriefCard.onButton(() => this.controller.reset())
     this.render(sm.state)
   }
 
@@ -55,6 +64,20 @@ export class DrillView extends BaseScriptComponent {
 
     if (s === "Idle") this.startCard.show(head)
     else this.startCard.hide()
+
+    if (s === "Prepare") {
+      const n = sm.tagged.length
+      this.prepareCard.setText(
+        "Tag your room\nPinch the glowing markers on your sturdiest table, a tall shelf, the window and the sofa.\nTagged: " +
+          n +
+          " of 4",
+      )
+      this.prepareCard.setButtonVisible(sm.allTagged)
+      if (this.last !== "Prepare") this.prepareCard.show(head) // don't jump to the head on every tag
+    } else this.prepareCard.hide()
+
+    if (s === "Debrief") this.debriefCard.show(head)
+    else this.debriefCard.hide()
 
     if (s === "Armed") {
       this.armedCard.setText(
@@ -83,6 +106,7 @@ export class DrillView extends BaseScriptComponent {
       this.failCard.setText(FAIL_TEXT[sm.failReason])
       this.failCard.show(head)
     } else this.failCard.hide()
+    this.last = s
   }
 
   private onUpdate(): void {

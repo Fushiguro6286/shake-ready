@@ -1,4 +1,4 @@
-import {DrillStateMachine, Head} from "./DrillStateMachine"
+import {DrillStateMachine, Head, TagId} from "./DrillStateMachine"
 
 /**
  * Owns the drill state machine and feeds it the head position every frame.
@@ -43,8 +43,20 @@ export class DrillController extends BaseScriptComponent {
     }
   }
 
+  start(): void {
+    this.sm.start()
+  }
+
+  tag(id: TagId): void {
+    this.sm.tag(id)
+  }
+
   arm(): void {
     this.sm.arm()
+  }
+
+  debrief(): void {
+    this.sm.debrief()
   }
 
   /** Table centre in room space (for zone checks and the timeline). */

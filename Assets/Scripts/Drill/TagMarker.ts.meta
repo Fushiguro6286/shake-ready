@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/f344475c-a80c-41ea-a3b6-6c0a6ed03d95>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 78b2cc92-7b9d-4a33-b55a-58d03385ca25
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 78b2cc92-7b9d-4a33-b55a-58d03385ca25
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 60d274bc-3da8-4e7f-8a17-1a5275c778d4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/60d274bc-3da8-4e7f-8a17-1a5275c778d4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 068972d9-616e-48bc-b3de-305db1d8afdc
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    controller: false
+    label: false
+    marker: false
+    radius: false
+    tagId: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      tagId: ""
+      marker: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      label: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      radius: !<float> 0.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - // @input SceneObject camera
+    - '// @input string tagId {"hint":"table, shelf, window or sofa"}'
+    - '// @input SceneObject marker {"hint":"Pinch target, hidden once tagged"}'
+    - // @input AssignableType_2 label
+    - '// @input float radius {"hint":"Pinch target radius in cm"}'
