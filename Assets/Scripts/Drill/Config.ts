@@ -10,6 +10,20 @@ export const CONFIG = {
   letGoGrace: 0.5, // a release only counts as letting go after this long (hand-tracking dropouts)
   quakeDuration: 20, // seconds of shaking; the DROP cue shows at second 0
 
+  // Arming
+  armedDelayMin: 30, // seconds; the drill starts at a random moment in this window
+  armedDelayMax: 90,
+  demoArmedDelay: 5, // demo mode: fixed delay so recordings are repeatable
+  demoModeDefault: true, // shortcut: on until the Stage 5 start-card toggle exists
+
+  // Trigger zones, room space (x right, z toward the back wall; the start spot is 0,0)
+  startSpotRadius: 35, // impacts inside this landed "where you started"
+  doorway: {minX: 105, maxX: 195, minZ: 215, maxZ: 262}, // inside the door frame on the back wall
+  exitPathEnd: {x: 150, z: 225}, // the route runs from the start spot to just inside the door
+  exitPathHalfWidth: 40,
+  exitPathClearance: 50, // the first 50 cm around the start spot is not "on the exit path"
+  tableTopHeight: 75,
+
   // Table footprint (matches the 120 x 70 cm table mesh)
   tableWidth: 120,
   tableDepth: 70,
@@ -20,4 +34,15 @@ export const CONFIG = {
   dropCueDistance: 100, // DROP cue: centre of view, 1 m away
   followSpeed: 6, // how quickly view-following UI catches up (higher = snappier)
   holdMeterLength: 20,
+
+  // Feel (visual/audio only; never decides outcomes)
+  volumeCap: 0.8, // every sound's volume is multiplied by this
+  rumbleVolume: 0.9,
+  thudVolume: 0.8,
+  failToneVolume: 0.6,
+  beaconVolume: 0.7,
+  beaconInterval: 1.5, // seconds between table pings while the table is out of view
+  edgePulsePeriod: 1.25, // seconds; never faster than once per second
+  edgePulseMaxAlpha: 0.35,
+  dustCount: 40,
 }

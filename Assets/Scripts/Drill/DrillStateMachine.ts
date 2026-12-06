@@ -1,8 +1,10 @@
 import {CONFIG} from "./Config"
+import {dangerImpacts} from "./QuakeTimeline"
+import {inDoorway, onExitPath} from "./Zones"
 
 // Pure drill logic: no scene access. Visuals, audio and UI only react to onChange.
-export type DrillState = "Idle" | "Shaking" | "Dropped" | "Covered" | "Holding" | "Success" | "Fail"
-export type FailReason = "no_drop" | "no_cover" | "let_go"
+export type DrillState = "Idle" | "Armed" | "Shaking" | "Dropped" | "Covered" | "Holding" | "Success" | "Fail"
+export type FailReason = "no_drop" | "no_cover" | "let_go" | "doorway" | "moved_to_exit"
 /** Head position in room space: x/z on the floor plane, y = height above the floor (cm). */
 export type Head = {x: number; y: number; z: number}
 
@@ -17,6 +19,13 @@ export class DrillStateMachine {
   coverTime = -1
   holdStartTime = -1
   heldWholeTime = true
+  /** Impacts on the start spot, doorway or exit path that landed after you were covered (set on Success). */
+  hitsAvoided = 0
+  /** Demo mode: fixed short armed delay for recording. */
+  demoMode = CONFIG.demoModeDefault
+  /** Seconds until the quake starts, chosen when the drill is armed. */
+  armedDelay = 0
+  armedTime = 0
   private releaseTime = -1 // seconds since the ring was released; -1 = still held
   private listeners: ((state: DrillState) => void)[] = []
 
@@ -45,10 +54,14 @@ export class DrillStateMachine {
     )
   }
 
-  startDrill(): void {
+  /** Opt-in: the quake starts only after arming, at a random moment (or after 5 s in demo mode). */
+  arm(random: () => number = Math.random): void {
     if (this.state !== "Idle") return
     this.clear()
-    this.go("Shaking")
+    this.armedDelay = this.demoMode
+      ? CONFIG.demoArmedDelay
+      : CONFIG.armedDelayMin + random() * (CONFIG.armedDelayMax - CONFIG.armedDelayMin)
+    this.go("Armed")
   }
 
   /** Back to Idle from any state (used by Try again; Stop will use it too). */
@@ -74,9 +87,17 @@ export class DrillStateMachine {
   }
 
   update(dt: number, head: Head): void {
+    if (this.state === "Armed") {
+      this.armedTime += dt
+      if (this.armedTime >= this.armedDelay) this.go("Shaking")
+      return
+    }
     if (!this.isActive) return
     this.quakeTime += dt
     const t = this.quakeTime
+    // Moving toward the way out during shaking fails from any quake state.
+    if (inDoorway(head.x, head.z)) return this.fail("doorway")
+    if (onExitPath(head.x, head.z)) return this.fail("moved_to_exit")
     switch (this.state) {
       case "Shaking":
         if (head.y < CONFIG.dropHeight) {
@@ -96,7 +117,10 @@ export class DrillStateMachine {
         break
       case "Holding":
         // A release still inside its grace period does not count yet.
-        if (t >= CONFIG.quakeDuration) this.go("Success")
+        if (t >= CONFIG.quakeDuration) {
+          this.hitsAvoided = dangerImpacts(this.tableX, this.tableZ).filter((i) => i.time >= this.coverTime).length
+          this.go("Success")
+        }
         else if (this.releaseTime >= 0) {
           this.releaseTime += dt
           if (this.releaseTime >= CONFIG.letGoGrace) this.fail("let_go")
@@ -112,6 +136,9 @@ export class DrillStateMachine {
     this.coverTime = -1
     this.holdStartTime = -1
     this.heldWholeTime = true
+    this.hitsAvoided = 0
+    this.armedDelay = 0
+    this.armedTime = 0
     this.releaseTime = -1
   }
 

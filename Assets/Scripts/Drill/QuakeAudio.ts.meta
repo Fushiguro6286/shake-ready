@@ -1,0 +1,64 @@
+- !<AssetImportMetadata/4b7b2eb9-0399-48e3-976a-2a4198cc86e0>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 28c0de8d-3688-4180-9564-20d64ef5ac75
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 28c0de8d-3688-4180-9564-20d64ef5ac75
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c4f8973b-bf89-4c98-b645-5c193ecb1784
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c4f8973b-bf89-4c98-b645-5c193ecb1784>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: fe4a7859-68d7-47ff-8484-66e566536ec9
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    controller: false
+    failTone: false
+    player: false
+    rumble: false
+    thudSources: false
+    thudTracks: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      player: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      rumble: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      thudSources: !<reference.AudioComponent[]>
+        []
+      thudTracks: !<reference.AudioTrackAsset[]>
+        []
+      failTone: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - // @input AssignableType_2 player
+    - '// @input Component.AudioComponent rumble {"hint":"Looping rumble on an object under the floor"}'
+    - '// @input Component.AudioComponent[] thudSources {"hint":"A small pool of spatial sources; each landing takes the next one"}'
+    - "// @input Asset.AudioTrackAsset[] thudTracks"
+    - // @input Component.AudioComponent failTone

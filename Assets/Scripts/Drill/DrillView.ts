@@ -7,6 +7,8 @@ const FAIL_TEXT: Record<FailReason, string> = {
   no_drop: "Drop first\nDrop before the quake drops you.",
   no_cover: "Get under sturdy cover. If there's none, cover your head and neck with your arms.",
   let_go: "Hold on until the shaking stops.",
+  doorway: "Doorways don't protect you from falling objects.",
+  moved_to_exit: "Moving during shaking is how most people get hurt.",
 }
 
 /** Reacts to drill state: one cue at a time (DROP, then table glow, then hold ring). Decides nothing. */
@@ -15,6 +17,7 @@ export class DrillView extends BaseScriptComponent {
   @input controller: DrillController
   @input camera: SceneObject
   @input startCard: Card
+  @input armedCard: Card
   @input scoreCard: Card
   @input failCard: Card
   @input dropCue: SceneObject
@@ -34,7 +37,7 @@ export class DrillView extends BaseScriptComponent {
     this.startCard.setText(
       "Shake Ready\nA practice earthquake drill in your room. When the shaking starts: drop, cover, hold on.\nPractice only. This does not detect earthquakes.",
     )
-    this.startCard.onButton(() => this.controller.startDrill())
+    this.startCard.onButton(() => this.controller.arm())
     this.failCard.onButton(() => this.controller.reset())
     this.scoreCard.onButton(() => this.controller.reset())
     this.render(sm.state)
@@ -53,6 +56,15 @@ export class DrillView extends BaseScriptComponent {
     if (s === "Idle") this.startCard.show(head)
     else this.startCard.hide()
 
+    if (s === "Armed") {
+      this.armedCard.setText(
+        sm.demoMode
+          ? "Drill armed (demo mode).\nThe shaking starts in a few seconds. Carry on."
+          : "Drill armed.\nA drill will start sometime in the next 30–90 seconds. Carry on.",
+      )
+      this.armedCard.show(head)
+    } else this.armedCard.hide()
+
     if (s === "Success") {
       this.scoreCard.setText(
         "Drill complete\nSeconds to drop: " +
@@ -60,7 +72,9 @@ export class DrillView extends BaseScriptComponent {
           "\nSeconds to cover: " +
           sm.coverTime.toFixed(1) +
           "\nHeld on the whole time: " +
-          (sm.heldWholeTime ? "Yes" : "No, you slipped briefly"),
+          (sm.heldWholeTime ? "Yes" : "No, you slipped briefly") +
+          "\nHits avoided: " +
+          sm.hitsAvoided,
       )
       this.scoreCard.show(head)
     } else this.scoreCard.hide()

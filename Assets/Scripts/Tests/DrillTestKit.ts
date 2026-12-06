@@ -1,7 +1,9 @@
 import {DefaultLeafInteractor} from "Leaf.lspkg/Interactors/interactor/DefaultLeafInteractor"
 import {findInteractableByName} from "Leaf.lspkg/Interactors/InteractableUtils"
 import {findSceneObjectByName, nextFrame, sleep} from "Leaf.lspkg/Utils/common/Utils"
+import {CONFIG} from "../Drill/Config"
 import {DrillController} from "../Drill/DrillController"
+import {QuakeAudio} from "../Drill/QuakeAudio"
 import {Head} from "../Drill/DrillStateMachine"
 
 // Head positions in room space (y = height above the floor, cm). The table centre is at z = -100.
@@ -34,15 +36,32 @@ export async function pinch(name: string): Promise<void> {
   await sleep(200)
 }
 
-/** Freeze the clock, stand at the start spot, and press the real Start button. */
-export async function startDrill(): Promise<DrillController> {
+export const DOORWAY: Head = {x: 150, y: 150, z: 235} // standing inside the door frame
+export const ON_EXIT_PATH: Head = {x: 85, y: 150, z: 130} // partway from the start spot to the door
+
+export function quakeAudio(): QuakeAudio {
+  const obj = findSceneObjectByName("QuakeSystem")
+  if (!obj) throw new Error("QuakeSystem not found")
+  return obj.getComponent(QuakeAudio.getTypeName()) as QuakeAudio
+}
+
+/** Freeze the clock, stand at the start spot, and press the real "Arm drill" button (demo mode). */
+export async function armDrill(): Promise<DrillController> {
   await sleep(1500) // cards build their UIKit buttons on start
   const ctl = controller()
   ctl.manualTime = true
   ctl.simulatedHead = STANDING
   ctl.reset()
+  ctl.sm.demoMode = true
   await nextFrame()
-  await pinch("StartButton")
+  await pinch("ArmButton")
+  return ctl
+}
+
+/** Arm, then wait out the demo delay: returns with the quake just started (DROP cue showing). */
+export async function startDrill(): Promise<DrillController> {
+  const ctl = await armDrill()
+  await advance(ctl, CONFIG.demoArmedDelay + 0.05)
   return ctl
 }
 

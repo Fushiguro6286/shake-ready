@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/34917df2-111f-49de-bef4-71a2ea908418>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 9ad6b998-4bbc-43a2-9bb5-873a4dd1d8f6
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 9ad6b998-4bbc-43a2-9bb5-873a4dd1d8f6
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> ad5ef1e1-830d-4696-8725-83f002b27265
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/ad5ef1e1-830d-4696-8725-83f002b27265>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 9c8a1a29-7e84-4611-8a00-0a835c91f10d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    controller: false
+    room: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      room: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - '// @input SceneObject room {"hint":"Room root: props are found by name under it; its origin is the floor"}'

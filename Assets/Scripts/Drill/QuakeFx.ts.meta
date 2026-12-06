@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/ab8b3432-2cbf-4bbe-8722-5bb3803d7557>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 31fb63b0-c983-42f7-bd3d-9ab619036c7f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 31fb63b0-c983-42f7-bd3d-9ab619036c7f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6070f8d4-d21f-47a5-a79b-d6a7caf9a190
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6070f8d4-d21f-47a5-a79b-d6a7caf9a190>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 0b6eaba5-2ab5-4f6f-a9b8-25e7ac32ef7e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    controller: false
+    dustMaterial: false
+    dustMesh: false
+    dustRoot: false
+    edgeMaterial: false
+    edgePulse: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      edgePulse: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      edgeMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      dustRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dustMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      dustMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - '// @input SceneObject edgePulse {"hint":"Head-locked frame around the view; its bars share one additive material"}'
+    - // @input Asset.Material edgeMaterial
+    - '// @input SceneObject dustRoot {"hint":"Parent for the dust motes, a child of the Room"}'
+    - // @input Asset.RenderMesh dustMesh
+    - // @input Asset.Material dustMaterial

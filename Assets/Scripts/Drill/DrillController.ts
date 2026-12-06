@@ -43,8 +43,14 @@ export class DrillController extends BaseScriptComponent {
     }
   }
 
-  startDrill(): void {
-    this.sm.startDrill()
+  arm(): void {
+    this.sm.arm()
+  }
+
+  /** Table centre in room space (for zone checks and the timeline). */
+  get tableXZ(): {x: number; z: number} {
+    const p = this.table.getTransform().getWorldPosition().sub(this.room.getTransform().getWorldPosition())
+    return {x: p.x, z: p.z}
   }
 
   reset(): void {
