@@ -38,3 +38,11 @@ PluginsUserPreferences/
 
 # Added by Lens Studio (LEAF plugin)
 leaf_plugin_settings.json
+
+# Local tooling, not part of the Lens
+Plugins/
+agent/
+tempAssetGen/
+graphify-out/
+skills-lock.json
+.gitattributes
